@@ -36,10 +36,7 @@ export default function Header({ onBookNowClick, activeSection }: HeaderProps) {
           id="brand-logo-link"
           href="#home"
           className="flex items-center space-x-2.5 group flex-shrink-0"
-        >
-          <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/90 group-hover:border-white/20 transition-all duration-300">
-            <Activity className="w-4.5 h-4.5" />
-          </div>
+        >   
           <span className="text-display text-lg font-bold tracking-tight text-white leading-none">
             RED MONK
           </span>

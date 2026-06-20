@@ -79,8 +79,8 @@ export default function Hero({ onBookDripClick }: HeroProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.1, ease: EASE_OUT }}
           >
-            <span className="block text-left pl-[4%]">CREATIVE</span>
-            <span className="block text-right pr-[4%] mt-[16vh] lg:mt-[18vh] italic font-semibold">AGENCY</span>
+            <span className="block text-left pl-[4%]">SADA</span>
+            <span className="block text-right pr-[4%] mt-[16vh] lg:mt-[18vh] italic font-semibold">SUNDAR RAHO</span>
           </motion.h1>
         </div>
 
@@ -273,8 +273,8 @@ export default function Hero({ onBookDripClick }: HeroProps) {
           transition={{ duration: 0.7, delay: 0.4 }}
         >
           <h1 className="text-display font-bold leading-[0.85] text-white text-[clamp(2.8rem,10vw,4.5rem)] tracking-tight drop-shadow-2xl">
-            <span className="block font-display">CREATIVE</span>
-            <span className="block font-display mt-1.5 italic font-semibold">AGENCY</span>
+            <span className="block font-display">SADA</span>
+            <span className="block font-display mt-1.5 italic font-semibold">SUNDAR RAHO</span>
           </h1>
         </motion.div>
 
