@@ -21,73 +21,63 @@ export default function Header({ onBookNowClick, activeSection }: HeaderProps) {
 
   const navLinks = [
     { name: "Home", href: "#home" },
+    { name: "About Us", href: "#about" },
     { name: "Services", href: "#services" },
-    { name: "IV Menu", href: "#iv-menu" },
-    { name: "Beauty", href: "#beauty-treatments" },
-    { name: "About", href: "#about" },
-    { name: "Team", href: "#team" },
-    { name: "Journal", href: "#journal" },
+    { name: "Contact", href: "#reserve-your-slot" },
+    { name: "Blog", href: "#journal" },
   ];
 
   return (
-    <header className="fixed top-4 left-0 w-full z-50 px-[5vw]">
-      <div className="w-full relative flex items-center justify-center h-12">
+    <header className="fixed top-5 lg:top-10 left-0 w-full z-50 px-6 sm:px-10 lg:px-[clamp(80px,8vw,120px)]">
+      <div className="w-full relative flex items-center justify-between h-14 mx-auto">
 
-        {/* Logo — absolute left, doesn't affect nav centering */}
+        {/* Logo — minimalist monogram */}
         <a
           id="brand-logo-link"
           href="#home"
-          className="absolute left-0 flex items-center space-x-2.5 group transition-all flex-shrink-0 z-10"
+          className="flex items-center space-x-2.5 group flex-shrink-0"
         >
-          <div className="w-9 h-9 rounded-full bg-primary-red flex items-center justify-center text-white shadow-md shadow-deep-red/10 group-hover:scale-105 transition-transform duration-300">
-            <Activity className="w-5 h-5" />
+          <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/90 group-hover:border-white/20 transition-all duration-300">
+            <Activity className="w-4.5 h-4.5" />
           </div>
-          <div className="hidden sm:flex flex-col">
-            <span className="text-display text-base font-bold tracking-tight text-white leading-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">
-              RED MONK
-            </span>
-            <span className="text-[8px] font-mono tracking-widest text-white/60 uppercase font-semibold drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]">
-              Wellness Clinic
-            </span>
-          </div>
+          <span className="text-display text-lg font-bold tracking-tight text-white leading-none">
+            RED MONK
+          </span>
         </a>
 
-        {/* Glass pill navbar — truly centered */}
-        <div
-          className={`flex items-center rounded-full border transition-all duration-300 ${
+        {/* Desktop centered pill nav */}
+        <nav className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2">
+          <div className={`flex items-center rounded-full px-2 py-1 border transition-all duration-300 ${
             isScrolled
-              ? "bg-black/20 backdrop-blur-xl border-white/20 shadow-lg"
-              : "bg-black/10 backdrop-blur-xl border-white/15 shadow-sm"
-          }`}
-        >
-          {/* Desktop nav links */}
-          <nav id="desktop-navbar" className="hidden lg:flex items-center h-12 px-3">
+              ? "bg-black/30 backdrop-blur-xl border-white/10 shadow-lg"
+              : "bg-black/20 backdrop-blur-xl border-white/8"
+          }`}>
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className={`px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wider font-semibold transition-all duration-200 ${
+                className={`px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.12em] font-medium transition-all duration-200 ${
                   activeSection === link.href.slice(1) || (activeSection === "home" && link.name === "Home")
-                    ? "text-white bg-white/20 shadow-sm"
-                    : "text-white/60 hover:text-white hover:bg-white/10"
+                    ? "text-white bg-white/10"
+                    : "text-white/50 hover:text-white hover:bg-white/5"
                 }`}
               >
                 {link.name}
               </a>
             ))}
-          </nav>
-
-          {/* Mobile hamburger */}
-          <div className="flex lg:hidden items-center h-12 px-3">
-            <button
-              id="mobile-menu-trigger"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-1.5 rounded-full text-white/60 hover:text-white hover:bg-white/10 focus:outline-none transition-colors cursor-pointer"
-              aria-label="Toggle Menu"
-            >
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
           </div>
+        </nav>
+
+        {/* Mobile hamburger */}
+        <div className="flex lg:hidden items-center">
+          <button
+            id="mobile-menu-trigger"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="p-2 rounded-full text-white/60 hover:text-white hover:bg-white/10 focus:outline-none transition-colors cursor-pointer"
+            aria-label="Toggle Menu"
+          >
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
@@ -100,18 +90,18 @@ export default function Header({ onBookNowClick, activeSection }: HeaderProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden mt-3 bg-black/20 backdrop-blur-xl border border-white/20 overflow-hidden shadow-xl rounded-3xl max-w-6xl mx-auto"
+            className="lg:hidden mt-3 bg-black/40 backdrop-blur-2xl border border-white/10 overflow-hidden shadow-xl rounded-2xl max-w-md mx-auto"
           >
-            <div className="px-4 pt-3 pb-6 space-y-1">
+            <div className="px-5 pt-4 pb-6 space-y-1">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`block px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all ${
+                  className={`block px-4 py-2.5 rounded-xl text-sm font-medium tracking-wide transition-all ${
                     activeSection === link.href.slice(1)
-                      ? "text-white bg-white/20 font-bold"
-                      : "text-white/60 hover:text-white hover:bg-white/10"
+                      ? "text-white bg-white/10"
+                      : "text-white/50 hover:text-white hover:bg-white/5"
                   }`}
                 >
                   {link.name}
@@ -124,9 +114,9 @@ export default function Header({ onBookNowClick, activeSection }: HeaderProps) {
                     setIsMobileMenuOpen(false);
                     onBookNowClick();
                   }}
-                  className="w-full text-center bg-cta-red hover:bg-deep-red text-white py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-sm shadow-primary-red/20 transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
+                  className="w-full text-center bg-primary-red hover:bg-deep-red text-white py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 cursor-pointer"
                 >
-                  Book Now!
+                  Book an Appointment
                 </button>
               </div>
             </div>

@@ -10,20 +10,21 @@ Concise rules for building Red Monk Wellness Clinic UI. The codebase is the sour
 
 Three Google Font families loaded via CDN in `src/index.css`:
 - **Inter** — body text, inputs, general content
-- **Space Grotesk** — display headings, section titles (via `.text-display` class)
+- **Playfair Display** — display headings, section titles, hero headlines (via `.text-display` class)
 - **JetBrains Mono** — labels, tags, prices, monospaced data (via `.font-mono`)
 
-Apply `.text-display` to any heading that should use Space Grotesk. Apply `.font-mono` for technical labels and data.
+Apply `.text-display` to any heading that should use Playfair Display. Apply `.font-mono` for technical labels and data.
 
 ---
 
 ## Layout
 
 - Page max-width: `max-w-7xl` (1280px), centered with `mx-auto`
+- Hero section: full viewport (`h-dvh min-h-[600px] max-h-[1080px]`), no max-width constraint, uses `px-6 sm:px-10 lg:px-14`
 - Content padding: `px-4 sm:px-6 lg:px-8`
 - Section vertical spacing: `py-16 sm:py-24`
 - Gap between section header and content: `mb-16`
-- Header: fixed `top-4`, centered with `-translate-x-1/2`, width `w-[calc(100%-2rem)]`
+- Header: fixed `top-5`, left-aligned logo with centered pill nav
 - All sections use `scroll-mt-14` to account for fixed header offset
 - Section dividers: `border-y border-light-blush/20` or `border-t border-light-blush/25`
 
@@ -31,15 +32,17 @@ Apply `.text-display` to any heading that should use Space Grotesk. Apply `.font
 
 ## Navbar
 
-Floating pill navbar — `rounded-full` with `bg-white border-neutral-200 shadow-sm` (shadow-md when scrolled).
+Floating pill navbar — `rounded-full` with `bg-black/20 backdrop-blur-xl border-white/8` (border-white/10 when scrolled).
 
-**Nav items (in order):** Home, Services, IV Menu, Beauty, About, Team, Journal
+**Nav items (in order):** Home, About Us, Services, Contact, Blog
 
-- Active item: `text-[#A62125] bg-neutral-100 shadow-sm`
-- Inactive item: `text-neutral-600 hover:text-[#CD3134] hover:bg-neutral-50`
-- Font: `text-[11px] uppercase tracking-wider font-semibold`
-- Active state indicator: color change + background fill (pill shape)
-- "Book Now!" CTA: `bg-cta-red hover:bg-deep-red text-white px-5 py-2.5 rounded-full`
+- Active item: `text-white bg-white/10`
+- Inactive item: `text-white/50 hover:text-white hover:bg-white/5`
+- Font: `text-[11px] uppercase tracking-[0.12em] font-medium`
+- Active state indicator: background fill (pill shape)
+- Logo: left-aligned, minimalist monogram (`Activity` icon in `w-8 h-8 rounded-lg bg-white/5 border border-white/10`) + "RED MONK" text
+- No Book Now CTA in nav — CTA lives in the hero section
+- Mobile: hamburger icon (right), drawer with AnimatePresence
 
 ---
 
@@ -68,45 +71,47 @@ Never use colored card backgrounds. Color goes inside cards via badges, icons, b
 
 Four levels used consistently:
 
-**Hero headline** — main page title
+**Hero headline** — main page title (editorial, full-viewport)
 ```
-font-family: Space Grotesk (.text-display)
-font-size:   text-5xl sm:text-6xl lg:text-9xl
+font-family: Playfair Display (.text-display)
+font-size:   text-[clamp(4rem,12vw,10rem)] (desktop) / [clamp(2.5rem,15vw,5rem)] (mobile)
 font-weight: font-black (900)
-line-height: leading-[0.95]
+line-height: leading-[0.85] (desktop) / leading-[0.9] (mobile)
 color:       text-white
+letter-spacing: tracking-[-0.03em]
+text-shadow: 0 4px 40px rgba(0,0,0,0.5)
 ```
 
 **Section headings** — card titles, page section titles
 ```
-font-family: Space Grotesk (.text-display)
-font-size:   text-3xl sm:text-4xl lg:text-5xl
+font-family: Playfair Display (.text-display)
+font-size:   text-2xl sm:text-4xl lg:text-5xl
 font-weight: font-extrabold (800)
-color:       text-neutral-900
+color:       text-white
 ```
 
 **Card titles** — individual card headings
 ```
-font-family: Space Grotesk (.text-display)
-font-size:   text-lg or text-base
+font-family: Playfair Display (.text-display)
+font-size:   text-base or text-lg
 font-weight: font-bold (700)
-color:       text-neutral-900
+color:       text-white
 ```
 
 **Body text** — descriptions, paragraphs
 ```
 font-family: Inter
-font-size:   text-xs to text-base
-font-weight: font-normal (400) or font-light (300)
-color:       text-warm-muted or text-neutral-700
+font-size:   text-xs to text-sm
+font-weight: font-light (300) or font-normal (400)
+color:       text-white/60 or text-white/80
 ```
 
 **Mono labels** — tags, dates, technical text
 ```
 font-family: JetBrains Mono (.font-mono)
-font-size:   text-[10px] to text-xs
-font-weight: font-bold (700) or font-extrabold (800)
-color:       text-[#CD3134] or text-warm-muted
+font-size:   text-[9px] to text-xs
+font-weight: font-medium (500) or font-bold (700)
+color:       text-white/40 to text-white/70
 text-transform: uppercase
 letter-spacing: tracking-wider or tracking-widest
 ```
@@ -130,9 +135,31 @@ letter-spacing: tracking-wider or tracking-widest
 
 ## Buttons
 
-**Primary (CTA):**
+**Primary (Editorial White — Hero CTA):**
 ```
-background:    bg-cta-red or hero-red-gradient
+background:    bg-white hover:bg-white/90
+text:          text-black
+border-radius: rounded-full
+padding:       px-6 py-3 (desktop), px-5 py-2.5 (mobile)
+font-size:     text-[11px] or text-xs
+font-weight:   font-semibold
+icon:          ArrowUpRight w-3.5 h-3.5 (group-hover hover translate)
+transition:    transition-all duration-300
+```
+
+**Secondary Arrow (Hero):**
+```
+background:    transparent
+border:        border border-white/20
+text:          text-white/60
+border-radius: rounded-full
+size:          w-11 h-11 (desktop), w-10 h-10 (mobile)
+hover:         hover:text-white hover:border-white/40
+```
+
+**Primary (Red CTA — below-fold):**
+```
+background:    bg-cta-red
 text:          text-white
 border-radius: rounded-full
 padding:       px-5 py-2.5 (or px-8 py-4 for large)
@@ -143,22 +170,12 @@ shadow:        shadow-md shadow-primary-red/20
 transition:    transition-all duration-300
 ```
 
-**Secondary (Glass):**
+**Glass Editorial Card Surface:**
 ```
-background:    bg-white/30 backdrop-blur-md
-border:        border border-white/50
-text:          text-primary-red
-border-radius: rounded-full
-hover:         hover:bg-white/60
-```
-
-**Ghost (expand toggle):**
-```
-background:    transparent (or bg-white/80)
-border:        border-[#EDB7AF]/30
-text:          text-warm-muted
-hover:         hover:bg-primary-red hover:text-white
-border-radius: rounded-full
+background:    rgba(255,255,255,0.04)
+backdrop:      blur(20px)
+border:        1px solid rgba(255,255,255,0.08)
+border-radius: rounded-xl
 ```
 
 ---
@@ -226,10 +243,10 @@ This project uses Tailwind v4. Tokens are defined with `@theme` in `src/index.cs
 
 ## Do Nots
 
-- Never use Tailwind's built-in color classes (`bg-red-500`, `text-gray-600`) — use project tokens or neutral scale
+- Never use Tailwind's built-in color classes (`bg-red-500`, `text-gray-600`) — use project tokens or white opacity scale
 - Never define colors in `tailwind.config.ts` — use `@theme` in `src/index.css`
 - Never use emojis as icons — always use Lucide React (`lucide-react`)
-- Never add gradients to card backgrounds — cards are always white
-- Never use more than one font weight in a single text element
 - Never use `hover:scale-*` transforms that shift layout (use `hover:-translate-y-*` or `hover:scale-*` on isolated elements only)
 - Never hardcode `#` hex values in component JSX — use Tailwind token classes or CSS custom classes
+- Hero section must always be full viewport (`h-dvh`) — never use padding to push content
+- Never add floating nav CTA buttons — the only CTA is in the hero section

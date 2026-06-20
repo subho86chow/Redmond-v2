@@ -17,6 +17,15 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import GlassCard from "./GlassCard";
 
+const cardVariants = {
+  hidden: { opacity: 0, x: 80 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.6, ease: [0.22, 0.61, 0.36, 1] as const },
+  },
+};
+
 export default function PreFooter() {
   // Booking Form State
   const [formData, setFormData] = useState({
@@ -61,13 +70,20 @@ export default function PreFooter() {
   return (
     <section
       id="reserve-your-slot"
-      className="pt-[20vh] pb-16 sm:pb-24 bg-transparent relative scroll-mt-14"
+      className="py-20 px-5 sm:px-10 lg:px-20 bg-transparent relative scroll-mt-14"
     >
       <div className="w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* LEFT COLUMN: Reserve Your Slot (Contact Form) */}
-          <div className="lg:col-span-5 w-full flex flex-col space-y-6" id="reserve-slot-column">
+          <motion.div
+            className="lg:col-span-5 lg:col-start-2 w-full flex flex-col space-y-6"
+            id="reserve-slot-column"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-40px" }}
+            variants={cardVariants}
+          >
             
             <div className="space-y-2">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-white/70">
@@ -206,7 +222,7 @@ export default function PreFooter() {
 
                     <button
                       type="submit"
-                      className="w-full bg-cta-red hover:bg-deep-red text-white py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 cursor-pointer shadow-sm shadow-cta-red/20"
+                      className="w-full bg-white hover:bg-white/90 text-black py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 cursor-pointer shadow-lg shadow-white/5"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>Submit Secure Booking Intake</span>
@@ -265,84 +281,19 @@ export default function PreFooter() {
               </AnimatePresence>
             </GlassCard>
 
-          </div>
+          </motion.div>
 
-          {/* MIDDLE COLUMN: Social Platforms */}
-          <div className="lg:col-span-3 w-full flex flex-col space-y-6" id="social-platforms-column">
-            
-            <div className="space-y-2">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-white/70">
-                Social Channels
-              </span>
-              <h3 className="text-display text-xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]">
-                Our Platforms
-              </h3>
-              <p className="text-xs text-white/80 leading-relaxed font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
-                Gain educational wellness briefs, cellular bio-hack routines, and behind-the-scenes laboratory sterile disclosures.
-              </p>
-            </div>
 
-            {/* Contains 4 circular placeholders in a horizontal row */}
-            <GlassCard
-              intensity="medium"
-              glowColor="none"
-              interactive={false}
-              className="p-6 flex flex-col space-y-5 justify-center items-center"
-            >
-              
-              <div id="social-circles-container" className="flex flex-wrap items-center justify-center gap-4">
-                {[
-                  { icon: Instagram, href: "https://instagram.com", name: "Instagram", color: "#E1306C" },
-                  { icon: Facebook, href: "https://facebook.com", name: "Facebook", color: "#1877F2" },
-                  { icon: Linkedin, href: "https://linkedin.com", name: "LinkedIn", color: "#0077B5" },
-                  { icon: Youtube, href: "https://youtube.com", name: "YouTube", color: "#FF0000" }
-                ].map((item, idx) => (
-                  <a
-                    key={idx}
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-12 h-12 rounded-full bg-light-blush/10 hover:bg-white text-warm-muted hover:text-primary-red flex items-center justify-center border border-white/10 hover:border-cta-red/30 shadow-sm transition-all duration-300 hover:scale-115 cursor-pointer hover:shadow-md hover:shadow-deep-red/10 group"
-                  >
-                    <item.icon className="w-5 h-5 group-hover:stroke-primary-red group-hover:scale-105 transition-transform" />
-                  </a>
-                ))}
-              </div>
-
-              <div className="w-full text-center space-y-3 pt-4 border-t border-white/10">
-                <span className="text-[10px] uppercase font-mono tracking-widest text-white/50 font-bold block">
-                  Weekly Bio-Briefs
-                </span>
-                
-                <div className="bg-white/5 rounded-xl p-4 text-center border border-white/10">
-                  <span className="text-[14px] font-bold text-white block leading-tight">
-                    34,200+ Subscriber base
-                  </span>
-                  <p className="text-[10px] text-white/80 leading-snug mt-1.5">
-                    Subscribe to receive cellular biohacking protocols directly from our chief medical office.
-                  </p>
-                  
-                  {/* Micro Newsletter form */}
-                  <form onSubmit={(e) => { e.preventDefault(); alert("Successfully added to Newsletter queue."); }} className="mt-3 flex space-x-1.5">
-                    <input
-                      type="email"
-                      required
-                      placeholder="Email info..."
-                      className="bg-white/10 border border-white/20 text-[10px] px-2 py-1.5 rounded-lg focus:outline-none w-full text-white placeholder:text-white/40"
-                    />
-                    <button type="submit" className="bg-[#CD3134] text-white px-2.5 py-1.5 rounded-lg text-[10px] font-bold cursor-pointer">
-                      Join
-                    </button>
-                  </form>
-                </div>
-              </div>
-
-            </GlassCard>
-
-          </div>
 
           {/* RIGHT COLUMN: Our Experience Clinics (Maps) */}
-          <div className="lg:col-span-4 w-full flex flex-col space-y-6" id="clinics-maps-column">
+          <motion.div
+            className="lg:col-span-4 lg:col-start-8 w-full flex flex-col space-y-6"
+            id="clinics-maps-column"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-40px" }}
+            variants={cardVariants}
+          >
             
             <div className="space-y-2">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-white/70">
@@ -403,7 +354,7 @@ export default function PreFooter() {
                     href="https://maps.google.com"
                     target="_blank"
                     rel="noreferrer"
-                    className="bg-white/30 hover:bg-primary-red hover:text-white px-3 py-2 rounded-lg text-[11px] font-bold text-primary-red mt-2 transition-all flex items-center justify-center space-x-1 border border-[#EDB7AF]/40 cursor-pointer shadow-sm shadow-black/5"
+                    className="bg-cta-red hover:bg-deep-red text-white px-4 py-2.5 rounded-full text-[11px] font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center space-x-1 mt-2 cursor-pointer shadow-sm shadow-cta-red/20"
                   >
                     <span>Get Route Directions</span>
                     <Compass className="w-3 h-3 ml-1" />
@@ -455,7 +406,7 @@ export default function PreFooter() {
                     href="https://maps.google.com"
                     target="_blank"
                     rel="noreferrer"
-                    className="bg-white/30 hover:bg-primary-red hover:text-white px-3 py-2 rounded-lg text-[11px] font-bold text-primary-red mt-2 transition-all flex items-center justify-center space-x-1 border border-[#EDB7AF]/40 cursor-pointer shadow-sm shadow-black/5"
+                    className="bg-cta-red hover:bg-deep-red text-white px-4 py-2.5 rounded-full text-[11px] font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center space-x-1 mt-2 cursor-pointer shadow-sm shadow-cta-red/20"
                   >
                     <span>Get Route Directions</span>
                     <Compass className="w-3 h-3 ml-1" />
@@ -465,7 +416,7 @@ export default function PreFooter() {
 
             </div>
 
-          </div>
+          </motion.div>
 
         </div>
       </div>

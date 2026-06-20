@@ -2,8 +2,8 @@
 
 # Progress Tracker
 
-**Last updated:** 2026-06-18
-**Current phase:** Scroll-Driven SVG Stroke (complete)
+**Last updated:** 2026-06-20
+**Current phase:** MeetTeam Expand-on-Hover Gallery
 **Overall status:** Active Development
 
 ---
@@ -18,7 +18,7 @@
 - [x] Hero: Book Now! + Watch Experience CTAs — carousel removed, replaced by ScrollStroke SVG
 - [x] ShaderGradientBackground: `@shadergradient/react` waterPlane full-page animated bg
 - [x] Services: 2-column full-width 3D tilt card grid, icons removed from card tops
-- [x] Service3DCard: 3D tilt, glass effect synced with GlassCard presets (blurMap + glowMap + interactiveStyles)
+- [x] Service3DCard: 3D tilt, glass effect synced with GlassCard presets (blurMap + glowMap)
 - [x] 3D card system: CardContainer/CardBody/CardItem primitives in ui/3d-card.tsx
 - [x] StatsBanner: CountUp animated stat numbers on viewport entry
 - [x] SplitContent: 65/35 IV drips grid + beauty treatments accordion
@@ -39,10 +39,24 @@
 - [x] vercel.json created for Vite SPA deployment
 - [x] liquid-glass-react tried and reverted — caused issues, fully removed
 - [x] ScrollStroke: scroll-driven SVG path — uses exact reference path from temp-component.tsx, absolute within wrapper, draws 0→1 on scroll, moves with sections
+  - [x] **Editorial Hero Redesign** — complete hero overhaul with cinematic editorial aesthetic
+  - [x] Replaced CosmicOceanShader with static bg-big.png (desktop/tablet) and bg-mobile.png (mobile)
+  - [x] Removed ScrollStroke component entirely
+  - [x] Cinematic vignette, ambient glow, and vertical line pattern overlays
+  - [x] Full-viewport hero (h-dvh) with 12-col grid layout
+  - [x] "CREATIVE AGENCY" headline in Playfair Display (overlapping model on desktop)
+  - [x] Left column: intro copy + "Book an Appointment" CTA + arrow button
+  - [x] New Header: minimalist logo + centered pill nav (Home, About Us, Services, Contact, Blog)
+  - [x] Font families changed to Playfair Display (headings) + Inter (body) + JetBrains Mono (mono)
+  - [x] Dark editorial bg (#000) throughout
+  - [x] Staggered fade-up entrance animations
+  - [x] **Refined background** — bg images moved to App.tsx as `fixed` full-page backdrop (same bg across entire page)
+  - [x] Stripped service badges, floating cards, and rating section from Hero for cleaner editorial focus
+- [x] **MeetTeam Expand-on-Hover** — replaced video+glass card layout with SkiperUI-inspired horizontal expand gallery
 
 ## In Progress
 
-- [ ] None — 3D glass card implementation complete
+- [ ] None currently
 
 ## Up Next
 
@@ -109,3 +123,35 @@
 - All 10 components are fully implemented with real content
 - No errors or broken functionality identified during review
 - Next: consider adding real backend booking, replacing placeholder images, connecting actual social/map URLs
+
+**2026-06-20 (Editorial Hero Redesign)**
+- Removed CosmicOceanShader (WebGL shader background) entirely
+- Removed ScrollStroke (scroll-driven SVG) entirely
+- Replaced animated background with static `/bg-big.png` (desktop/tablet) and `/bg-mobile.png` (mobile) from `/public/`
+- Rewrote Hero.tsx as full-viewport editorial hero:
+  - 3-layer cinematic overlays: ambient glow, vertical lines pattern, vignette box-shadow
+  - 12-column grid layout: left (intro + CTA), center (CREATIVE AGENCY headline), right (service badges)
+  - Floating bottom cards: image preview + "99% Happy Clients" glass stat card
+  - Bottom-right rating: 5 stars, overlapping avatars, "4.8/5" + "5,000+ Happy Clients Worldwide"
+  - Separate mobile layout: vertically stacked content (intro → CTAs → badges → headline → cards → rating)
+  - Staggered fade-up entrance animations gated on image onLoad
+- Rewrote Header.tsx with minimalist editorial style:
+  - Left: monogram icon + "RED MONK" text
+  - Center: floating pill nav (Home, About Us, Services, Contact, Blog)
+  - Mobile: hamburger with AnimatePresence drawer
+- Font change: Space Grotesk → Playfair Display (headings), Noto Sans → Inter (body)
+- Color scheme: white→black bg, neutral-scale→white-opacity text/borders
+- Updated all context files (ui-tokens.md, ui-rules.md, ui-registry.md, architecture.md, progress-tracker.md)
+- Removed `border-amber-50` stray class from GlassCard.tsx
+- Bundle: JS dropped from 1,304 kB → 529 kB (WebGL + SVG removed)
+
+**2026-06-20 (MeetTeam Expand-on-Hover)**
+- Replaced entire `MeetTeam.tsx` with SkiperUI-inspired `HoverExpand_001` pattern:
+  - Horizontal gallery where team member cards expand on hover (3.5rem → up to 55vw)
+  - Dark editorial theme: black bg, white opacity text, primary-red accents
+  - Expanded cards show: role, name, bio (line-clamped), email & LinkedIn icons
+  - Collapsed cards show vertically-oriented first name label
+  - Lives `#team` section id for nav compatibility
+  - Uses `motion/react` (same as project's animation lib) — no new dependencies
+  - Removed: GSAP, video playback, ScrollTrigger pinning, GlassCard dependency
+  - TypeScript check + Vite build: zero errors

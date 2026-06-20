@@ -82,19 +82,11 @@ export default function Service3DCard({ service, index }: Service3DCardProps) {
         )}
 
         {/* Bottom action row — subtle Z-depth */}
-        <div className="flex justify-between items-center w-full mt-auto">
-          <CardItem
-            translateZ={20}
-            as="a"
-            href="#services"
-            className="px-4 py-2 rounded-xl text-xs font-normal text-warm-muted group-hover/card:text-primary-red transition-colors duration-200"
-          >
-            Learn more →
-          </CardItem>
+        <div className="flex justify-center items-center w-full mt-auto">
           <CardItem
             translateZ={20}
             as="button"
-            className="px-4 py-2 rounded-xl bg-primary-red hover:bg-cta-red text-white text-xs font-bold transition-colors duration-200"
+            className="w-full bg-cta-red hover:bg-deep-red text-white font-bold px-6 py-2.5 rounded-full text-xs sm:text-sm tracking-wide shadow-sm shadow-primary-red/20 transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer flex items-center justify-center"
           >
             Book now
           </CardItem>

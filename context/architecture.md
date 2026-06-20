@@ -30,10 +30,9 @@
 │   ├── data.ts                    # Static content data (services, team, testimonials, etc.)
 │   └── components/
 │       ├── Header.tsx             # Floating pill navbar with active section tracking
-│       ├── Hero.tsx               # Hero headline + CTAs + video modal (no carousel)
+│       ├── Hero.tsx               # Editorial full-viewport hero with bg images, overlays, CTA, badges, cards
 │       ├── Services.tsx           # 2-column full-width 3D tilt service cards
 │       ├── Service3DCard.tsx      # 3D perspective glass card with blurMap/glowMap
-│       ├── ScrollStroke.tsx       # Scroll-driven SVG path (useScroll + motion.path)
 │       ├── StatsBanner.tsx        # Brand credibility statistics with CountUp
 │       ├── SplitContent.tsx       # 65/35 layout: IV drips grid + beauty accordion
 │       ├── MeetTeam.tsx           # Medical team profile grid with expandable bios
@@ -41,7 +40,6 @@
 │       ├── PreFooter.tsx          # Booking form, social platforms, clinic maps
 │       ├── Footer.tsx             # Footer with links, back-to-top, hotline
 │       ├── GlassCard.tsx          # Reusable card component (intensity + glow variants)
-│       ├── ShaderGradientBackground.tsx  # Fixed WebGL waterPlane animated bg
 │       ├── AnimatedSection.tsx    # Fade-up on scroll/mount wrapper
 │       ├── CountUp.tsx            # Animated number counter (useInView trigger)
 │       └── ui/
@@ -106,18 +104,18 @@ Sets activeSection state
 Header receives activeSection prop, highlights matching nav link
 ```
 
-### Flow 4 — Scroll-Driven SVG Stroke
+### Flow 4 — Hero Entrance Animation
 
 ```
-window scroll event fires
+User loads page
         ↓
-useScroll() produces scrollYProgress (0→1)
+Hero component renders bg-big.png (desktop) or bg-mobile.png (mobile)
         ↓
-useTransform maps to pathLength
+Image onLoad event fires → setLoaded(true)
         ↓
-motion.path applies pathLength + strokeDashoffset
+Staggered fade-up animations activate on child elements
         ↓
-SVG path draws progressively as user scrolls, moves with content
+Left column (intro + CTA), center headline, right badges, bottom cards each animate at different delays
 ```
 
 ---
@@ -130,7 +128,7 @@ No database. All content is static (in `src/data.ts`) and booking is simulation-
 
 ## Storage
 
-No storage buckets or file uploads. Images are loaded from Unsplash CDN URLs.
+No storage buckets or file uploads. Hero background images are served from `/public/` directory (`/bg-big.png`, `/bg-mobile.png`). Other images (team, testimonials) loaded from Unsplash CDN URLs.
 
 ---
 

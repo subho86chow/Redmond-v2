@@ -1,10 +1,7 @@
-import { ArrowUp, Activity, ShieldAlert, Heart } from "lucide-react";
+  import { Activity, ShieldAlert, Heart, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
+import GlassCard from "./GlassCard";
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   const footerLinksData = [
     {
       title: "Menu",
@@ -38,7 +35,7 @@ export default function Footer() {
   return (
     <footer id="main-clinic-footer" className="relative bg-black/10 backdrop-blur-xl text-white/60 border-t border-white/10 font-sans mt-auto rounded-t-[64px]">
       
-      <div className="w-full px-[5vw] py-12 sm:py-16">
+        <div className="w-full px-5 sm:px-10 lg:px-20 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           
           {/* Logo & Manifesto block */}
@@ -67,7 +64,7 @@ export default function Footer() {
           </div>
 
           {/* Directory Links columns */}
-          <div className="md:col-span-6 grid grid-cols-3 gap-4 sm:gap-8 text-left">
+          <div className="md:col-span-5 grid grid-cols-3 gap-4 sm:gap-8 text-left">
             {footerLinksData.map((col, idx) => (
               <div key={idx} className="space-y-4">
                 <h4 className="text-[10px] font-mono tracking-widest uppercase text-white font-extrabold border-b border-white/10 pb-1.5">
@@ -89,30 +86,59 @@ export default function Footer() {
             ))}
           </div>
 
-          {/* Action Call for Bookings & Contact info */}
-          <div className="md:col-span-2 flex flex-col justify-between h-full items-start md:items-end">
-            <button
-              onClick={scrollToTop}
-              className="w-10 h-10 rounded-full bg-white/10 border border-white/20 hover:border-[#CD3134] text-white/60 hover:text-[#CD3134] flex items-center justify-center transition-all cursor-pointer self-start md:self-auto mb-6 hover:shadow-md"
-              aria-label="Back to Top"
-            >
-              <ArrowUp className="w-5 h-5" />
-            </button>
+          {/* Right column: Social Platforms */}
+          <div className="md:col-span-3 flex flex-col space-y-4">
 
-            <div className="text-left md:text-right space-y-1">
-              <span className="text-[9.5px] font-mono text-white/50 uppercase tracking-widest font-extrabold block">
-                Intake Hotline
-              </span>
-              <a
-                href="tel:+912284930221"
-                className="text-white hover:text-[#CD3134] transition-colors font-mono font-bold text-sm sm:text-base leading-none block"
-              >
-                +91 (22) 8493 0221
-              </a>
-              <span className="text-[10px] text-white/50 block">
-                emergency desk open 24/7
-              </span>
-            </div>
+            <GlassCard
+              intensity="medium"
+              glowColor="none"
+              interactive={false}
+              className="p-5 flex flex-col space-y-4 justify-center items-center"
+            >
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {[
+                  { icon: Instagram, href: "https://instagram.com", name: "Instagram" },
+                  { icon: Facebook, href: "https://facebook.com", name: "Facebook" },
+                  { icon: Linkedin, href: "https://linkedin.com", name: "LinkedIn" },
+                  { icon: Youtube, href: "https://youtube.com", name: "YouTube" }
+                ].map((item, idx) => (
+                  <a
+                    key={idx}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-11 h-11 rounded-full bg-light-blush/10 hover:bg-white text-warm-muted hover:text-primary-red flex items-center justify-center border border-white/10 hover:border-cta-red/30 shadow-sm transition-all duration-300 hover:scale-115 cursor-pointer hover:shadow-md hover:shadow-deep-red/10 group"
+                  >
+                    <item.icon className="w-4.5 h-4.5 text-white group-hover:stroke-primary-red group-hover:scale-105 transition-transform" />
+                  </a>
+                ))}
+              </div>
+
+              <div className="w-full text-center space-y-2.5 pt-3">
+                
+                <div className="bg-white/5 rounded-xl p-3.5 text-center border border-white/10">
+                  <span className="text-[13px] font-bold text-white block leading-tight">
+                    34,200+ Subscriber base
+                  </span>
+                  <p className="text-[9px] text-white/80 leading-snug mt-1">
+                    Subscribe to receive cellular biohacking protocols directly from our chief medical office.
+                  </p>
+                  
+                  <form onSubmit={(e) => { e.preventDefault(); alert("Successfully added to Newsletter queue."); }} className="mt-2.5 flex space-x-1.5">
+                    <input
+                      type="email"
+                      required
+                      placeholder="Email info..."
+                      className="bg-white/10 border border-white/20 text-[10px] px-2 py-1.5 rounded-lg focus:outline-none w-full text-white placeholder:text-white/40"
+                    />
+                    <button type="submit" className="bg-white hover:bg-white/90 text-black px-3.5 py-1.5 rounded-full text-[10px] font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer shadow-lg shadow-white/5 whitespace-nowrap">
+                      Join
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </GlassCard>
+
           </div>
 
         </div>

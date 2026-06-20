@@ -49,7 +49,6 @@ export default function GlassCard({
         relative 
         rounded-2xl 
         border-[0.1px]
-        border-amber-50
         ${blurMap[intensity]} 
         ${glowMap[glowColor]} 
         ${interactiveStyles} 

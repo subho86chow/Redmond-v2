@@ -12,8 +12,8 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE_OUT } },
+  hidden: { opacity: 0, x: 60 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: EASE_OUT } },
 };
 
 export default function StatsBanner() {
@@ -21,7 +21,7 @@ export default function StatsBanner() {
   return (
     <section
       id="about"
-      className="pt-[20vh] pb-16 sm:pb-20 rounded-3xl relative scroll-mt-14 overflow-hidden"
+      className="py-20 px-5 sm:px-10 lg:px-20 relative scroll-mt-14 overflow-hidden"
     >
       {/* Section background video — autoplay, loop, muted */}
       <video
@@ -32,22 +32,8 @@ export default function StatsBanner() {
         className="absolute inset-0 w-full h-full object-cover rounded-3xl"
         src="/hero-video.webm"
       />
-      <div className="w-full p-10 !pt-20">
+      <div className="w-full pt-20">
         
-        {/* Centered Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-40">
-          
-          <h2
-            id="stats-main-heading"
-            className="text-display text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]"
-          >
-            Why Red Monk Wellness?
-          </h2>
-          <p className="text-xs sm:text-sm text-white/80 mt-3 leading-relaxed font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
-            We operate at the leading edge of functional cellular biology. Our protocols deliver high bioavailability with patient comfort at the core.
-          </p>
-        </div>
-
         {/* 4-column layout spanning the full width inside light-blush backdrop card */}
         <GlassCard
           id="stats-banner-container"
@@ -63,7 +49,7 @@ export default function StatsBanner() {
             Why Red Monk Wellness?
           </h2>
           <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-8 relative z-10"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-40px" }}

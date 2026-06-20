@@ -27,26 +27,34 @@ After building any component — update this file with the component name, file 
 - **Interactive variant:** `transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer`
 - **Note:** All intensities currently map to white background; glow and intensity are visual differentiation hooks
 
-### Header
+### Header (Editorial)
 - **Path:** `src/components/Header.tsx`
-- **Type:** Fixed floating pill navbar
-- **Key classes:** `fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl z-50`
-- **Container:** `rounded-full border bg-white border-neutral-200 shadow-sm` (shadow-md when scrolled)
-- **Nav links:** `px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wider font-semibold`
-- **Active state:** `text-[#A62125] bg-neutral-100 shadow-sm`
-- **Inactive state:** `text-neutral-600 hover:text-[#CD3134] hover:bg-neutral-50`
-- **CTA button:** `bg-cta-red hover:bg-deep-red text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md`
-- **Mobile drawer:** Motion AnimatePresence, `rounded-3xl bg-white border border-neutral-200 shadow-xl`
+- **Type:** Fixed transparent floating pill navbar
+- **Key classes:** `fixed top-5 left-0 w-full z-50 px-6 sm:px-10`
+- **Container:** `max-w-7xl mx-auto flex items-center justify-between h-14`
+- **Logo:** Minimalist `Activity` icon in `w-8 h-8 rounded-lg bg-white/5 border border-white/10` + "RED MONK" `.text-display text-lg font-bold`
+- **Nav pill:** `rounded-full bg-black/20 backdrop-blur-xl border-white/8 px-2 py-1` — centered absolute
+- **Nav links:** `rounded-full text-[11px] uppercase tracking-[0.12em] font-medium`
+- **Active state:** `text-white bg-white/10`
+- **Inactive state:** `text-white/50 hover:text-white hover:bg-white/5`
+- **Nav items:** Home, About Us, Services, Contact, Blog
+- **Mobile drawer:** Motion AnimatePresence, `bg-black/40 backdrop-blur-2xl border border-white/10 rounded-2xl`
 
-### Hero
+### Hero (Editorial Redesign)
 - **Path:** `src/components/Hero.tsx`
-- **Type:** Hero section with headline, CTAs, and video modal
-- **Section:** `pt-24 pb-16 lg:pt-36 lg:pb-28 bg-transparent`
-- **Layout:** Single-column flex layout (was previously 12-col grid with image carousel — carousel removed, replaced by ScrollStroke)
-- **Main heading:** `.text-display` `text-5xl sm:text-6xl lg:text-9xl font-black tracking-tighter leading-[0.95] text-white`
-- **Primary CTA:** `bg-cta-red hover:bg-deep-red text-white font-bold px-8 py-2 rounded-full shadow-sm shadow-primary-red/20`
-- **Secondary CTA:** `bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-white font-semibold px-6 py-4 rounded-full`
-- **Video modal:** `fixed inset-0 z-50 bg-black/75 backdrop-blur-sm` with Motion scale animation
+- **Type:** Full-viewport editorial hero with cinematic background, model image, headline, CTAs, service badges, floating cards, and rating
+- **Section:** `h-dvh min-h-[600px] max-h-[1080px] bg-black overflow-hidden`
+- **Background:** `/bg-big.png` (md+), `/bg-mobile.png` (<md) — both object-cover
+- **Overlays:** `hero-ambient-glow` + `hero-vertical-lines` + 3-layer vignette box-shadows + gradient overlays
+- **Layout (desktop):** 12-col grid — left (3 cols: intro + CTA), center (6 cols: headline), right (3 cols: service badges)
+- **Main heading:** `.text-display` `text-[clamp(4rem,12vw,10rem)] font-black tracking-[-0.03em] leading-[0.85] text-white` with text-shadow
+- **Primary CTA:** `bg-white hover:bg-white/90 text-black font-semibold px-6 py-3 rounded-full` with ArrowUpRight icon
+- **Secondary arrow:** `w-11 h-11 rounded-full border border-white/20 text-white/60` with ArrowUpRight
+- **Service badges (right col):** `rounded-full border border-white/10 bg-white/5 backdrop-blur-sm` with status dot
+- **Floating cards (desktop bottom):** Image preview (w-20 h-20) + Glass stat card ("99% Happy Clients") + Rating (stars, avatars, "4.8/5")
+- **Mobile layout:** Stacked vertical: intro → CTAs → badges → headline → cards → rating
+- **Entrance animation:** Staggered fade-up delays triggered by image onLoad state
+- **No video modal** — removed in redesign
 
 ### Services
 - **Path:** `src/components/Services.tsx`

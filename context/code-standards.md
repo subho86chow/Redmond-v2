@@ -13,6 +13,8 @@ Implementation rules and conventions for Red Monk Wellness Clinic. The AI agent 
 - Clean over clever — simple readable JSX is always preferred
 - One thing at a time — complete one section/component fully before touching the next
 - Components are self-contained — each manages its own state; no shared state between unrelated components
+- **NEVER rebuild what exists** — always check `src/components/ui/`, `src/components/`, and installed dependencies first. If a component already does the task, import it and pass data. Do not rewrite, extend, overlay, or "improve" it unless explicitly asked.
+- **Surgical change only** — touch exactly what the user requested and nothing more. No added features, no extra polish, no "nice to have" overlays. The user's version is the target.
 
 ---
 
