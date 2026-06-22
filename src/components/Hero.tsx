@@ -124,7 +124,7 @@ export default function Hero({ onBookDripClick }: HeroProps) {
       {/* ════════════════════════════════════════════ */}
       {/* MOBILE COMPOSITION (320px - 767px)          */}
       {/* ════════════════════════════════════════════ */}
-      <div className="flex md:hidden flex-col w-full h-full overflow-hidden px-5 pt-20 pb-8 space-y-4 relative z-[5]">
+      <div className="flex md:hidden flex-col w-full h-full overflow-visible px-5 pt-20 pb-8 space-y-4 relative z-[5]">
 
         {/* 1. Tags (top, below nav) */}
         <motion.div
@@ -150,7 +150,7 @@ export default function Hero({ onBookDripClick }: HeroProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.25 }}
         >
-          <div className="w-full h-[58vh] flex-shrink-0 relative overflow-hidden flex justify-center pointer-events-auto">
+          <div className="w-full h-[42vh] flex-shrink-0 relative overflow-hidden flex justify-center pointer-events-auto">
             <HeroModel className="relative h-full w-full" />
           </div>
         </motion.div>

@@ -366,7 +366,11 @@ function Scene({ wrapperRef }: { wrapperRef: React.RefObject<HTMLDivElement | nu
       s.dragging = true;
       s.startRotationX = s.targetX;
       s.startRotationY = s.targetY;
-      dom.setPointerCapture(e.pointerId);
+      try {
+        dom.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
       dom.style.cursor = "grabbing";
       e.preventDefault();
     };
@@ -506,7 +510,7 @@ export default function HeroModel({ className }: HeroModelProps) {
     <div
       ref={wrapperRef}
       className={className ?? "relative w-full h-full"}
-      style={{ touchAction: "none" }}
+      style={{ touchAction: "pan-y" }}
     >
       {hasError ? (
         <img
