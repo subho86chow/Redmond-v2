@@ -1,4 +1,4 @@
-import { ReactNode, HTMLAttributes } from "react";
+import { ReactNode, HTMLAttributes, MouseEventHandler } from "react";
 
 interface GlassCardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
@@ -7,8 +7,7 @@ interface GlassCardProps extends HTMLAttributes<HTMLDivElement> {
   intensity?: "low" | "medium" | "high";
   glowColor?: "red" | "blush" | "neutral" | "none";
   interactive?: boolean;
-  onClick?: any;
-  key?: any;
+  onClick?: MouseEventHandler<HTMLDivElement>;
 }
 
 export default function GlassCard({

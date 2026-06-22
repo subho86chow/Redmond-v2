@@ -25,6 +25,7 @@ export default function CountUp({
   useEffect(() => {
     if (!inView || numeric === 0) return;
 
+    let rafId = 0;
     const startTime = performance.now();
 
     const tick = (now: number) => {
@@ -35,11 +36,12 @@ export default function CountUp({
       setCount(Math.floor(eased * numeric));
 
       if (progress < 1) {
-        requestAnimationFrame(tick);
+        rafId = requestAnimationFrame(tick);
       }
     };
 
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
   }, [inView, numeric, duration]);
 
   return (

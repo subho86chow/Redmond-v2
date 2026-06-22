@@ -31,7 +31,7 @@ export const statsData: StatItem[] = [
   {
     id: "stat-1",
     value: "1000+",
-    label: "drifts delivered"  // Following prompt request word "drips delivered" / "drifts delivered"
+    label: "drips delivered"
   },
   {
     id: "stat-2",

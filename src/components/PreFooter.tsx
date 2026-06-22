@@ -1,16 +1,10 @@
 import { useState, FormEvent } from "react";
 import {
   MapPin,
-  Calendar,
   Clock,
-  Instagram,
-  Facebook,
-  Linkedin,
-  Youtube,
   Send,
   Compass,
   CheckCircle,
-  Sparkles,
   PhoneCall,
   Activity
 } from "lucide-react";
@@ -115,7 +109,7 @@ export default function PreFooter() {
                     exit={{ opacity: 0 }}
                   >
                     {formError && (
-                      <div className="p-3 text-xs bg-red-550 border border-primary-red/20 text-primary-red rounded-lg font-medium">
+                      <div className="p-3 text-xs bg-red-500/50 border border-primary-red/20 text-primary-red rounded-lg font-medium">
                         {formError}
                       </div>
                     )}
@@ -229,7 +223,7 @@ export default function PreFooter() {
                     </button>
                     
                     <p className="text-[10px] text-center text-white/70">
-                      🔒 HIPPA compliant. We protect client physiological parameters.
+                      🔒 HIPAA compliant. We protect client physiological parameters.
                     </p>
                   </motion.form>
                 ) : (
@@ -325,7 +319,7 @@ export default function PreFooter() {
                 <div className="relative z-10 flex flex-col justify-between h-full space-y-3">
                   <div className="flex items-start space-x-3">
                     <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-black flex-shrink-0">
-                      <MapPin className="w-4.5 h-4.5" />
+                      <MapPin className="w-4 h-4" />
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-white tracking-wide">
@@ -390,7 +384,7 @@ export default function PreFooter() {
                 <div className="relative z-10 flex flex-col justify-between h-full space-y-3">
                   <div className="flex items-start space-x-3">
                     <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-black flex-shrink-0">
-                      <MapPin className="w-4.5 h-4.5" />
+                      <MapPin className="w-4 h-4" />
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-white tracking-wide">

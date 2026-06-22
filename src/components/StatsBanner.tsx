@@ -1,4 +1,3 @@
-import { ShieldCheck, Crosshair, Sparkles, Award } from "lucide-react";
 import { motion } from "motion/react";
 import { statsData } from "../data";
 import GlassCard from "./GlassCard";

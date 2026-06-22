@@ -9,15 +9,13 @@ export default function SplitContent() {
   const [isDripCatalogOpen, setIsDripCatalogOpen] = useState(false);
   const [selectedDripDetails, setSelectedDripDetails] = useState<IVDrip | null>(null);
 
-  const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
-  const [scrollRange, setScrollRange] = useState(1200);
   const scrollRangeRef = useRef(1200);
   const [x, setX] = useState(0);
   const currentX = useRef(0);
   const touchStartX = useRef(0);
-  const wheelMultiplier = useRef(4);
+  const wheelMultiplier = useRef(1.0);
 
   useEffect(() => {
     const handleResize = () => {
@@ -26,9 +24,7 @@ export default function SplitContent() {
         const viewportWidth = window.innerWidth;
         const range = Math.max(0, trackWidth - viewportWidth + 80);
         scrollRangeRef.current = range;
-        setScrollRange(range);
-        const scrollBudget = window.innerHeight * 0.2;
-        wheelMultiplier.current = scrollBudget > 0 ? range / scrollBudget : 4;
+        wheelMultiplier.current = 1.0;
       }
     };
     handleResize();
@@ -54,7 +50,7 @@ export default function SplitContent() {
   const handleTouchMove = useCallback((e: TouchEvent) => {
     const maxTranslate = -scrollRangeRef.current;
     const prev = currentX.current;
-    const deltaX = (touchStartX.current - e.touches[0].clientX) * wheelMultiplier.current;
+    const deltaX = touchStartX.current - e.touches[0].clientX;
     const next = Math.max(maxTranslate, Math.min(0, prev - deltaX));
     if ((prev > maxTranslate && deltaX > 0) || (prev < 0 && deltaX < 0)) {
       e.preventDefault();
@@ -83,7 +79,6 @@ export default function SplitContent() {
   return (
     <section
       id="iv-menu"
-      ref={sectionRef}
       className="relative h-[90vh] bg-transparent scroll-mt-14"
     >
       <div
@@ -99,7 +94,7 @@ export default function SplitContent() {
             </span>
             <h3
               id="popular-drips-title"
-              className="text-display text-xl sm:text-3.5xl lg:text-4xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]"
+              className="text-display text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]"
             >
               Most Popular IV Drips
             </h3>
@@ -157,7 +152,7 @@ export default function SplitContent() {
                   className="group p-6 flex flex-col items-center justify-center text-center cursor-pointer h-full border-dashed border-[#EDB7AF]/80"
                 >
                   <div className="w-11 h-11 rounded-full bg-white/80 flex items-center justify-center text-red shadow-sm mb-3 group-hover:scale-105 transition-transform duration-300">
-                    <Plus className="w-5.5 h-5.5 animate-pulse" />
+                    <Plus className="w-5 h-5 animate-pulse" />
                   </div>
                   <h4 className="text-display text-lg font-extrabold text-white">
                     + View All
@@ -216,7 +211,7 @@ export default function SplitContent() {
                   </h5>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {popularDripsData.map((drip, idx) => (
-                      <div key={idx} className="bg-white p-5 rounded-2xl border border-light-blush/10 shadow-sm hover:border-cta-red/3s transition-all flex flex-col justify-between">
+                      <div key={idx} className="bg-white p-5 rounded-2xl border border-light-blush/10 shadow-sm hover:border-cta-red/30 transition-all flex flex-col justify-between">
                         <div>
                           <div className="flex justify-between items-center mb-1.5">
                             <span className="text-[9px] font-mono font-extrabold tracking-wider bg-primary-red/10 text-primary-red px-2 py-0.5 rounded uppercase">
@@ -313,7 +308,7 @@ export default function SplitContent() {
                     Signature Benefits
                   </span>
                   <div className="grid grid-cols-1 gap-2 mt-2">
-                    {selectedDripDetails.benefits.map((benefit, idx) => (
+                    {selectedDripDetails.benefits.map((benefit: string, idx: number) => (
                       <div key={idx} className="flex items-center text-xs text-neutral-700">
                         <div className="w-4 h-4 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 mr-2 flex-shrink-0">
                           <Check className="w-3 h-3" />

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Star, Calendar, Activity } from "lucide-react";
+import { ArrowUpRight, Calendar } from "lucide-react";
 import { motion, type Easing } from "motion/react";
 import GlassCard from "./GlassCard";
 
@@ -8,21 +8,9 @@ interface HeroProps {
   onBookDripClick: () => void;
 }
 
-function RatingStars({ className }: { className?: string }) {
-  return (
-    <div className={`flex text-amber-400 ${className ?? ""}`}>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} className="w-3.5 h-3.5 fill-current" />
-      ))}
-    </div>
-  );
-}
-
 // Gentle floating animation parameters for supporting UI cards
 const floatAnimation1 = {
-  animate: {
-    y: [0, -10, 0],
-  },
+  y: [0, -10, 0],
   transition: {
     duration: 6,
     repeat: Infinity,
@@ -31,9 +19,7 @@ const floatAnimation1 = {
 };
 
 const floatAnimation2 = {
-  animate: {
-    y: [0, 8, 0],
-  },
+  y: [0, 8, 0],
   transition: {
     duration: 5.5,
     repeat: Infinity,
@@ -43,10 +29,6 @@ const floatAnimation2 = {
 };
 
 export default function Hero({ onBookDripClick }: HeroProps) {
-  const scrollToBottom = () => {
-    window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
-  };
-
   return (
     <section
       id="home"
@@ -98,6 +80,9 @@ export default function Hero({ onBookDripClick }: HeroProps) {
             <img
               src="/hero.png"
               alt="Editorial Model"
+              width={591}
+              height={422}
+              fetchPriority="high"
               className="h-full w-auto object-contain"
               style={{
                 filter: "drop-shadow(0 25px 60px rgba(0,0,0,0.65))",
@@ -151,8 +136,7 @@ export default function Hero({ onBookDripClick }: HeroProps) {
                 visible: { opacity: 1, x: 0, transition: { duration: 0.6, delay: 0.6 } },
               }}
               initial="hidden"
-              animate="visible"
-              {...floatAnimation1}
+              animate={{ opacity: 1, x: 0, ...floatAnimation1 }}
               className="w-[200px] lg:w-[240px] pointer-events-auto"
             >
               <GlassCard intensity="medium" glowColor="blush" className="p-4 border-white/10 hover:border-white/20">
@@ -191,8 +175,7 @@ export default function Hero({ onBookDripClick }: HeroProps) {
                 visible: { opacity: 1, x: 0, transition: { duration: 0.6, delay: 0.7 } },
               }}
               initial="hidden"
-              animate="visible"
-              {...floatAnimation2}
+              animate={{ opacity: 1, x: 0, ...floatAnimation2 }}
               className="w-[200px] lg:w-[240px] pointer-events-auto"
             >
               <GlassCard intensity="medium" glowColor="neutral" className="p-4 border-white/10 hover:border-white/20">
@@ -289,6 +272,9 @@ export default function Hero({ onBookDripClick }: HeroProps) {
             <img
               src="/hero.png"
               alt="Editorial Model"
+              width={591}
+              height={422}
+              fetchPriority="high"
               className="w-full h-auto object-contain max-w-none"
               style={{
                 filter: "drop-shadow(0 15px 35px rgba(0,0,0,0.5))",

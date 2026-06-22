@@ -1,4 +1,4 @@
-  import { Activity, ShieldAlert, Heart, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
+import { Activity, ShieldAlert, Heart, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
 import GlassCard from "./GlassCard";
 
 export default function Footer() {
@@ -26,18 +26,18 @@ export default function Footer() {
       links: [
         { name: "Privacy Policy", href: "#" },
         { name: "Terms of Use", href: "#" },
-        { name: "HIPPA Agreement", href: "#" },
+        { name: "HIPAA Agreement", href: "#" },
         { name: "Safety Standards", href: "#" }
       ]
     }
   ];
 
   return (
-    <footer id="main-clinic-footer" className="relative bg-black/10 backdrop-blur-xl text-white/60 border-t border-white/10 font-sans mt-auto rounded-t-[64px]">
-      
-        <div className="w-full px-5 sm:px-10 lg:px-20 py-12 sm:py-16">
+    <footer id="main-clinic-footer" className="relative bg-black/10 backdrop-blur-xl text-white/60 border-t border-white/10 font-sans mt-auto rounded-t-3xl">
+
+      <div className="w-full px-5 sm:px-10 lg:px-20 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          
+
           {/* Logo & Manifesto block */}
           <div className="md:col-span-4 space-y-4">
             <div className="flex items-center space-x-2.5">
@@ -107,15 +107,15 @@ export default function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-11 h-11 rounded-full bg-light-blush/10 hover:bg-white text-warm-muted hover:text-primary-red flex items-center justify-center border border-white/10 hover:border-cta-red/30 shadow-sm transition-all duration-300 hover:scale-115 cursor-pointer hover:shadow-md hover:shadow-deep-red/10 group"
+                    className="w-11 h-11 rounded-full bg-light-blush/10 hover:bg-white text-warm-muted hover:text-primary-red flex items-center justify-center border border-white/10 hover:border-cta-red/30 shadow-sm transition-all duration-300 hover:scale-110 cursor-pointer hover:shadow-md hover:shadow-deep-red/10 group"
                   >
-                    <item.icon className="w-4.5 h-4.5 text-white group-hover:stroke-primary-red group-hover:scale-105 transition-transform" />
+                    <item.icon className="w-4 h-4 text-white group-hover:stroke-primary-red group-hover:scale-105 transition-transform" />
                   </a>
                 ))}
               </div>
 
               <div className="w-full text-center space-y-2.5 pt-3">
-                
+
                 <div className="bg-white/5 rounded-xl p-3.5 text-center border border-white/10">
                   <span className="text-[13px] font-bold text-white block leading-tight">
                     34,200+ Subscriber base
@@ -123,7 +123,7 @@ export default function Footer() {
                   <p className="text-[9px] text-white/80 leading-snug mt-1">
                     Subscribe to receive cellular biohacking protocols directly from our chief medical office.
                   </p>
-                  
+
                   <form onSubmit={(e) => { e.preventDefault(); alert("Successfully added to Newsletter queue."); }} className="mt-2.5 flex space-x-1.5">
                     <input
                       type="email"

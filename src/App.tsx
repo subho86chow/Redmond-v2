@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import FeatureWithImage from "./components/FeatureWithImage";
 import Services from "./components/Services";
 import StatsBanner from "./components/StatsBanner";
 import SplitContent from "./components/SplitContent";
@@ -16,35 +15,52 @@ export default function App() {
 
   // Dynamically highlight active section based on scroll offsets
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = [
-        "home",
-        "services",
-        "iv-menu",
-        "beauty-treatments",
-        "about",
-        "team",
-        "journal",
-        "reserve-your-slot"
-      ];
+    const sections = [
+      "home",
+      "services",
+      "iv-menu",
+      "beauty-treatments",
+      "about",
+      "team",
+      "journal",
+      "reserve-your-slot",
+    ];
 
+    const cache = sections
+      .map((id) => ({ id, el: document.getElementById(id) }))
+      .filter((entry): entry is { id: string; el: HTMLElement } => entry.el !== null);
+
+    let rafId: number | null = null;
+    let lastActive = "home";
+
+    const updateActiveSection = () => {
+      rafId = null;
       const currentScrollY = window.scrollY + 100;
 
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (currentScrollY >= top && currentScrollY < top + height) {
-            setActiveSection(section);
-            break;
+      for (const { id, el } of cache) {
+        const top = el.offsetTop;
+        const height = el.offsetHeight;
+        if (currentScrollY >= top && currentScrollY < top + height) {
+          if (id !== lastActive) {
+            lastActive = id;
+            setActiveSection(id);
           }
+          return;
         }
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleBookNowScroll = () => {
@@ -103,8 +119,6 @@ export default function App() {
         {/* Main Structural Flow */}
         <main className="flex-grow">
           <Hero onBookDripClick={handleBookNowScroll} />
-
-          <FeatureWithImage />
 
           <AnimatedSection delay={0.05}>
             <Services />

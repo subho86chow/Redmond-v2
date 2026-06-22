@@ -2,71 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Mail, Linkedin } from "lucide-react";
-import React, { useState } from "react";
-import "swiper/css";
-import "swiper/css/effect-creative";
-import "swiper/css/pagination";
-import "swiper/css/autoplay";
+import { useState } from "react";
 
 import { cn } from "@/lib/utils";
-
-const Skiper52 = () => {
-  const images = [
-    {
-      src: "/images/x.com/13.jpeg",
-      alt: "Illustrations by my fav AarzooAly",
-      code: "# 23",
-    },
-    {
-      src: "/images/x.com/32.jpeg",
-      alt: "Illustrations by my fav AarzooAly",
-      code: "# 23",
-    },
-    {
-      src: "/images/x.com/20.jpeg",
-      alt: "Illustrations by my fav AarzooAly",
-      code: "# 23",
-    },
-    {
-      src: "/images/x.com/21.jpeg",
-      alt: "Illustrations by my fav AarzooAly",
-      code: "# 23",
-    },
-    {
-      src: "/images/x.com/19.jpeg",
-      alt: "Illustrations by my fav AarzooAly",
-      code: "# 23",
-    },
-    {
-      src: "/images/x.com/1.jpeg",
-      alt: "Illustrations by my fav AarzooAly",
-      code: "# 23",
-    },
-    {
-      src: "/images/x.com/2.jpeg",
-      alt: "Illustrations by my fav AarzooAly",
-      code: "# 23",
-    },
-    {
-      src: "/images/x.com/3.jpeg",
-      alt: "Illustrations by my fav AarzooAly",
-      code: "# 23",
-    },
-    {
-      src: "/images/x.com/4.jpeg",
-      alt: "Illustrations by my fav AarzooAly",
-      code: "# 23",
-    },
-  ];
-
-  return (
-    <div className="flex h-full w-full items-center justify-center overflow-hidden bg-[#f5f4f3]">
-      <HoverExpand_001 className="" images={images} />{" "}
-    </div>
-  );
-};
-
-export { Skiper52 };
 
 const HoverExpand_001 = ({
   images,
@@ -157,6 +95,10 @@ const HoverExpand_001 = ({
               </AnimatePresence>
               <img
                 src={image.src}
+                width={1114}
+                height={1412}
+                loading="lazy"
+                decoding="async"
                 className="size-full object-cover"
                 alt={image.alt}
               />
