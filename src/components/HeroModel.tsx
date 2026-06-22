@@ -1,20 +1,20 @@
 import { useEffect, useRef, useState } from "react";
+import { Canvas, useFrame, useThree as useThreeFiber } from "@react-three/fiber";
+import { useGLTF } from "@react-three/drei";
+import { useSpring, animated } from "@react-spring/three";
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-interface HeroModelProps {
-  className?: string;
-}
+const { SRGBColorSpace, ACESFilmicToneMapping, MathUtils } = THREE;
 
-const PIXEL_RATIO_CAP = 2;
+const IV_BAG_URL = "/iv-model-3d.glb";
+const BOTTLE_1_URL = "/medicine-bottle-1.glb";
+const BOTTLE_2_URL = "/medicine-bottle-2.glb";
 
-const IV_TILT_DEG = 0;
-const IV_BAG_SIZE = 3.4;
+const IV_TILT_DEG = 25;
+const IV_BAG_SIZE = 3.0;
 const BOTTLE_SIZE = 1.0;
-const CAMERA_Z = 8.0;
-const CAMERA_FOV = 38;
-const IV_LOAD_DURATION_MS = 1400;
 const IV_DROP_FROM_Y = 4.5;
+const IV_LOAD_DURATION_MS = 1400;
 const IV_SETTLE_DURATION_MS = 500;
 const IV_IDLE_SPIN = -0.005;
 
@@ -24,10 +24,10 @@ const BOTTLE_LOAD_DELAY_MS_2 = 600;
 const BOTTLE_REST_LERP = 0.04;
 const DRAG_SENSITIVITY = 0.01;
 
-const BOTTLE_REST_TILT_LEFT = THREE.MathUtils.degToRad(-15);
-const BOTTLE_REST_TILT_RIGHT = THREE.MathUtils.degToRad(40);
-const BOTTLE_REST_SPIN_LEFT = THREE.MathUtils.degToRad(0);
-const BOTTLE_REST_SPIN_RIGHT = THREE.MathUtils.degToRad(0);
+const BOTTLE_REST_TILT_LEFT = MathUtils.degToRad(-15);
+const BOTTLE_REST_TILT_RIGHT = MathUtils.degToRad(40);
+const BOTTLE_REST_SPIN_LEFT = MathUtils.degToRad(0);
+const BOTTLE_REST_SPIN_RIGHT = MathUtils.degToRad(0);
 const BOTTLE_IDLE_SPIN = 0;
 const BOB_AMPLITUDE = 0.08;
 const BOB_FREQ_LEFT = 0.0008;
@@ -38,534 +38,498 @@ const BOB_PHASE_RIGHT = Math.PI * 0.5;
 const SCROLL_ROTATION_FACTOR = 0.01;
 const HERO_EXIT_DISTANCE = 2.5;
 
-interface BottleSlot {
-  url: string;
-  basePosition: THREE.Vector3;
-  exitDirection: number;
-  loadDelayMs: number;
-  group: THREE.Group | null;
-  proxy: THREE.Mesh | null;
-  loadStartedAt: number | null;
-  loaded: boolean;
-  rotationX: number;
-  rotationY: number;
-  restTilt: number;
-  restY: number;
-  targetX: number;
-  targetY: number;
-  bobPhase: number;
-  bobFreq: number;
-}
+useGLTF.preload(IV_BAG_URL);
+useGLTF.preload(BOTTLE_1_URL);
+useGLTF.preload(BOTTLE_2_URL);
 
 function easeOutCubic(t: number): number {
   return 1 - Math.pow(1 - t, 3);
 }
 
-export default function HeroModel({ className }: HeroModelProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [isReady, setIsReady] = useState(false);
-  const [hasError, setHasError] = useState(false);
+function fitToBox(obj: THREE.Object3D, targetDim: number) {
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z);
+  if (maxDim === 0) return;
+  const scale = targetDim / maxDim;
+  obj.scale.setScalar(scale);
+  obj.position.sub(center.multiplyScalar(scale));
+}
+
+function setGroupOpacity(group: THREE.Object3D, opacity: number) {
+  group.traverse((obj) => {
+    const mesh = obj as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const mat = mesh.material as THREE.Material | THREE.Material[];
+    const mats = Array.isArray(mat) ? mat : [mat];
+    mats.forEach((m) => {
+      m.transparent = true;
+      m.opacity = opacity;
+      m.needsUpdate = true;
+    });
+  });
+}
+
+function RendererConfig() {
+  const gl = useThreeFiber((s) => s.gl);
+  useEffect(() => {
+    gl.outputColorSpace = SRGBColorSpace;
+    gl.toneMapping = ACESFilmicToneMapping;
+    gl.toneMappingExposure = 1.15;
+  }, [gl]);
+  return null;
+}
+
+const MOBILE_BREAKPOINT = 768;
+const MOBILE_ZOOM = 1.45;
+
+function CameraSetup() {
+  const { camera, size } = useThreeFiber((s) => ({
+    camera: s.camera,
+    size: s.size,
+  }));
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
+    const isMobile = size.width < MOBILE_BREAKPOINT;
+    const targetZoom = isMobile ? MOBILE_ZOOM : 1.0;
+    if (Math.abs(camera.zoom - targetZoom) > 0.001) {
+      camera.zoom = targetZoom;
+      camera.updateProjectionMatrix();
+    }
+  }, [camera, size.width]);
 
-    const scene = new THREE.Scene();
-    scene.background = null;
+  return null;
+}
 
-    const camera = new THREE.PerspectiveCamera(
-      CAMERA_FOV,
-      container.clientWidth / container.clientHeight,
-      0.1,
-      100,
-    );
-    camera.position.set(0, 0.4, CAMERA_Z);
+interface SceneObjectProps {
+  object: THREE.Object3D;
+  targetSize: number;
+  opacity: { get: () => number };
+}
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, PIXEL_RATIO_CAP));
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
-    renderer.domElement.style.display = "block";
-    renderer.domElement.style.width = "100%";
-    renderer.domElement.style.height = "100%";
-    renderer.domElement.style.pointerEvents = "none";
-    container.appendChild(renderer.domElement);
+const fittedSceneRegistry = new WeakMap<THREE.Object3D, boolean>();
 
-    container.style.touchAction = "none";
+function SceneObject({ object, targetSize, opacity }: SceneObjectProps) {
+  useFrame(() => {
+    setGroupOpacity(object, opacity.get());
+  });
 
-    const ambient = new THREE.AmbientLight(0xffffff, 0.35);
-    scene.add(ambient);
+  return (
+    <primitive
+      object={object}
+      onUpdate={(self: THREE.Object3D) => {
+        if (fittedSceneRegistry.has(self)) return;
+        fitToBox(self, targetSize);
+        setGroupOpacity(self, 0);
+        fittedSceneRegistry.set(self, true);
+      }}
+    />
+  );
+}
 
-    const keyLight = new THREE.DirectionalLight(0xfff1e0, 2.6);
-    keyLight.position.set(5, 6, 4);
-    scene.add(keyLight);
+interface BottleState {
+  restTilt: number;
+  restY: number;
+  rotationX: number;
+  rotationY: number;
+  targetX: number;
+  targetY: number;
+  dragging: boolean;
+  startRotationX: number;
+  startRotationY: number;
+}
 
-    const fillLight = new THREE.DirectionalLight(0xb8d4ff, 1.1);
-    fillLight.position.set(-5, 3, 3);
-    scene.add(fillLight);
+interface BottleHandle {
+  group: THREE.Group | null;
+  state: BottleState;
+  basePosition: readonly [number, number, number];
+  exitDirection: number;
+  bobPhase: number;
+  bobFreq: number;
+}
 
-    const rimLight = new THREE.DirectionalLight(0xffffff, 2.0);
-    rimLight.position.set(0, 4, -6);
-    scene.add(rimLight);
+function IvBag() {
+  const outerRef = useRef<THREE.Group>(null);
+  const innerRef = useRef<THREE.Group>(null);
+  const { scene } = useGLTF(IV_BAG_URL);
 
-    const loader = new GLTFLoader();
-    const raycaster = new THREE.Raycaster();
-    const pointerNdc = new THREE.Vector2();
+  const ivRestingTilt = MathUtils.degToRad(IV_TILT_DEG);
+  const spinY = useRef(0);
+  const settled = useRef(false);
+  const settleStartedAt = useRef<number | null>(null);
 
-    let ivPivot: THREE.Group | null = null;
-    let ivLoadStartedAt: number | null = null;
-    let ivSettleStartedAt: number | null = null;
-    let ivSettleComplete = false;
-    let ivMaterials: THREE.Material[] = [];
-    const ivRestingTilt = THREE.MathUtils.degToRad(IV_TILT_DEG);
-    const ivRestingPosition = new THREE.Vector3(0, 0, 0);
-    let ivSpinY = 0;
+  const dropSpring = useSpring({
+    from: { y: IV_DROP_FROM_Y, opacity: 0 },
+    to: { y: 0, opacity: 1 },
+    config: { duration: IV_LOAD_DURATION_MS, easing: easeOutCubic },
+    onRest: () => {
+      settleStartedAt.current = performance.now();
+    },
+  });
 
-    let lastScrollY = window.scrollY;
+  const settleSpring = useSpring({
+    from: { tilt: 0 },
+    to: { tilt: ivRestingTilt },
+    config: { duration: IV_SETTLE_DURATION_MS, easing: easeOutCubic },
+  });
 
-    const bottles: BottleSlot[] = [
-      {
-        url: "/medicine-bottle-1.glb",
-        basePosition: new THREE.Vector3(-1.7, 0.5, -0.4),
-        exitDirection: -1,
-        loadDelayMs: BOTTLE_LOAD_DELAY_MS_1,
-        group: null,
-        proxy: null,
-        loadStartedAt: null,
-        loaded: false,
-        rotationX: 0,
-        rotationY: 0,
-        restTilt: BOTTLE_REST_TILT_LEFT,
-        restY: BOTTLE_REST_SPIN_LEFT,
-        targetX: 0,
-        targetY: 0,
-        bobPhase: BOB_PHASE_LEFT,
-        bobFreq: BOB_FREQ_LEFT,
-      },
-      {
-        url: "/medicine-bottle-2.glb",
-        basePosition: new THREE.Vector3(1.7, -0.5, 0.3),
-        exitDirection: 1,
-        loadDelayMs: BOTTLE_LOAD_DELAY_MS_2,
-        group: null,
-        proxy: null,
-        loadStartedAt: null,
-        loaded: false,
-        rotationX: 0,
-        rotationY: 0,
-        restTilt: BOTTLE_REST_TILT_RIGHT,
-        restY: BOTTLE_REST_SPIN_RIGHT,
-        targetX: 0,
-        targetY: 0,
-        bobPhase: BOB_PHASE_RIGHT,
-        bobFreq: BOB_FREQ_RIGHT,
-      },
+  useFrame(() => {
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!outer || !inner) return;
+
+    if (settled.current) {
+      spinY.current += IV_IDLE_SPIN;
+      inner.rotation.set(0, ivRestingTilt + spinY.current, 0);
+      outer.position.set(0, 0, 0);
+      return;
+    }
+
+    if (settleStartedAt.current !== null) {
+      const elapsed = performance.now() - settleStartedAt.current;
+      if (elapsed >= IV_SETTLE_DURATION_MS) {
+        settled.current = true;
+      }
+    }
+  });
+
+  return (
+    <animated.group ref={outerRef} position-y={dropSpring.y}>
+      <animated.group ref={innerRef} rotation-y={settleSpring.tilt}>
+        <SceneObject object={scene} targetSize={IV_BAG_SIZE} opacity={dropSpring.opacity} />
+      </animated.group>
+    </animated.group>
+  );
+}
+
+interface BottleProps {
+  url: string;
+  basePosition: readonly [number, number, number];
+  exitDirection: number;
+  loadDelayMs: number;
+  restTilt: number;
+  restY: number;
+  bobPhase: number;
+  bobFreq: number;
+  handleRef: React.MutableRefObject<BottleHandle>;
+  mobile?: boolean;
+}
+
+function Bottle({
+  url,
+  loadDelayMs,
+  restTilt,
+  restY,
+  bobPhase,
+  bobFreq,
+  handleRef,
+  mobile: _mobile = false,
+}: BottleProps) {
+  const { scene } = useGLTF(url);
+
+  useEffect(() => {
+    handleRef.current.state.restTilt = restTilt;
+    handleRef.current.state.restY = restY;
+    handleRef.current.state.rotationX = restTilt;
+    handleRef.current.state.rotationY = restY;
+    handleRef.current.state.targetX = restTilt;
+    handleRef.current.state.targetY = restY;
+    handleRef.current.basePosition = [
+      handleRef.current.basePosition[0],
+      handleRef.current.basePosition[1],
+      handleRef.current.basePosition[2],
     ];
+    handleRef.current.exitDirection = handleRef.current.exitDirection;
+    handleRef.current.bobPhase = bobPhase;
+    handleRef.current.bobFreq = bobFreq;
+  }, [restTilt, restY, bobPhase, bobFreq, handleRef]);
 
-    function setGroupOpacity(group: THREE.Object3D, opacity: number) {
-      group.traverse((obj) => {
-        const mesh = obj as THREE.Mesh;
-        if (!mesh.isMesh) return;
-        const mat = mesh.material as THREE.Material | THREE.Material[];
-        const mats = Array.isArray(mat) ? mat : [mat];
-        mats.forEach((m) => {
-          m.transparent = true;
-          m.opacity = opacity;
-          m.needsUpdate = true;
-        });
-      });
-    }
+  const loadSpring = useSpring({
+    from: { scale: 0.4, opacity: 0 },
+    to: { scale: 1.0, opacity: 1 },
+    delay: loadDelayMs,
+    config: { duration: BOTTLE_LOAD_DURATION_MS, easing: easeOutCubic },
+  });
 
-    function fitToBox(
-      obj: THREE.Object3D,
-      targetDim: number,
-    ): { scaled: boolean } {
-      const box = new THREE.Box3().setFromObject(obj);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
-      const maxDim = Math.max(size.x, size.y, size.z);
-      if (maxDim === 0) return { scaled: false };
-      const scale = targetDim / maxDim;
-      obj.scale.setScalar(scale);
-      obj.position.sub(center.multiplyScalar(scale));
-      return { scaled: true };
-    }
+  useFrame(() => {
+    const g = handleRef.current.group;
+    if (!g) return;
+    g.scale.setScalar(loadSpring.scale.get());
+  });
 
-    const PROXY_INFLATE = 1.6;
+  return (
+    <animated.group
+      ref={(node: THREE.Group | null) => {
+        handleRef.current.group = node;
+      }}
+    >
+      <SceneObject object={scene} targetSize={BOTTLE_SIZE} opacity={loadSpring.opacity} />
+    </animated.group>
+  );
+}
 
-    function createProxy(box: THREE.Box3): THREE.Mesh {
-      const size = box.getSize(new THREE.Vector3());
-      const geom = new THREE.BoxGeometry(
-        size.x * PROXY_INFLATE,
-        size.y * PROXY_INFLATE,
-        size.z * PROXY_INFLATE,
-      );
-      const mat = new THREE.MeshBasicMaterial({ visible: false });
-      const mesh = new THREE.Mesh(geom, mat);
-      mesh.userData.isProxy = true;
-      return mesh;
-    }
+function Scene({ wrapperRef }: { wrapperRef: React.RefObject<HTMLDivElement | null> }) {
+  const lastScrollY = useRef(typeof window !== "undefined" ? window.scrollY : 0);
 
-    function loadBottle(slot: BottleSlot) {
-      loader.load(
-        slot.url,
-        (gltf) => {
-          const group = gltf.scene;
-          fitToBox(group, BOTTLE_SIZE);
+  const size = useThreeFiber((s) => s.size);
+  const isMobile = size.width < MOBILE_BREAKPOINT;
+  const MOBILE_X_TIGHTEN = 0.6;
+  const bottle1BaseX = -1.7 + (isMobile ? MOBILE_X_TIGHTEN : 0);
+  const bottle2BaseX = 1.7 - (isMobile ? MOBILE_X_TIGHTEN : 0);
 
-          const bottleMaterials: THREE.Material[] = [];
-          group.traverse((obj) => {
-            const mesh = obj as THREE.Mesh;
-            if (mesh.isMesh && mesh.material) {
-              const mats = Array.isArray(mesh.material)
-                ? mesh.material
-                : [mesh.material];
-              mats.forEach((m) => bottleMaterials.push(m));
-            }
-          });
-          bottleMaterials.forEach((m) => {
-            m.transparent = true;
-            m.opacity = 0;
-            m.needsUpdate = true;
-          });
+  const bottle1Handle = useRef<BottleHandle>({
+    group: null,
+    state: {
+      restTilt: BOTTLE_REST_TILT_LEFT,
+      restY: BOTTLE_REST_SPIN_LEFT,
+      rotationX: BOTTLE_REST_TILT_LEFT,
+      rotationY: BOTTLE_REST_SPIN_LEFT,
+      targetX: BOTTLE_REST_TILT_LEFT,
+      targetY: BOTTLE_REST_SPIN_LEFT,
+      dragging: false,
+      startRotationX: BOTTLE_REST_TILT_LEFT,
+      startRotationY: BOTTLE_REST_SPIN_LEFT,
+    },
+    basePosition: [bottle1BaseX, 0.5, -0.4],
+    exitDirection: -1,
+    bobPhase: BOB_PHASE_LEFT,
+    bobFreq: BOB_FREQ_LEFT,
+  });
 
-          const holder = new THREE.Group();
-          holder.add(group);
-          holder.position.copy(slot.basePosition);
-          holder.scale.setScalar(0.4);
-          scene.add(holder);
+  const bottle2Handle = useRef<BottleHandle>({
+    group: null,
+    state: {
+      restTilt: BOTTLE_REST_TILT_RIGHT,
+      restY: BOTTLE_REST_SPIN_RIGHT,
+      rotationX: BOTTLE_REST_TILT_RIGHT,
+      rotationY: BOTTLE_REST_SPIN_RIGHT,
+      targetX: BOTTLE_REST_TILT_RIGHT,
+      targetY: BOTTLE_REST_SPIN_RIGHT,
+      dragging: false,
+      startRotationX: BOTTLE_REST_TILT_RIGHT,
+      startRotationY: BOTTLE_REST_SPIN_RIGHT,
+    },
+    basePosition: [bottle2BaseX, -0.5, 0.3],
+    exitDirection: 1,
+    bobPhase: BOB_PHASE_RIGHT,
+    bobFreq: BOB_FREQ_RIGHT,
+  });
 
-          slot.group = holder;
+  const { camera, gl } = useThreeFiber((s) => ({
+    camera: s.camera,
+    gl: s.gl,
+  }));
+  const raycaster = useRef(new THREE.Raycaster());
+  const pointerNdc = useRef(new THREE.Vector2());
+  const draggingIndex = useRef<number>(-1);
 
-          const innerWorldBox = new THREE.Box3().setFromObject(group);
-          const proxy = createProxy(innerWorldBox);
-          proxy.position.copy(slot.basePosition);
-          proxy.userData.bottleIndex = bottles.indexOf(slot);
-          scene.add(proxy);
-          slot.proxy = proxy;
+  const pickBottleFromEvent = (clientX: number, clientY: number): number => {
+    const rect = gl.domElement.getBoundingClientRect();
+    pointerNdc.current.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointerNdc.current.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.current.setFromCamera(pointerNdc.current, camera);
 
-          slot.loaded = true;
-          slot.loadStartedAt = performance.now();
-        },
-        undefined,
-        () => {
-          slot.loaded = false;
-        },
-      );
-    }
-
-    function updateBottleAnimation(
-      slot: BottleSlot,
-      nowMs: number,
-      scrollRotationDelta: number,
-      heroProgress: number,
-    ) {
-      if (!slot.loaded || !slot.group || slot.loadStartedAt === null) return;
-
-      const elapsed = nowMs - slot.loadStartedAt - slot.loadDelayMs;
-      if (elapsed < 0) {
-        slot.group.scale.setScalar(0.4);
-        setGroupOpacity(slot.group, 0);
-        return;
+    const handles = [bottle1Handle.current, bottle2Handle.current];
+    const proxies: THREE.Object3D[] = [];
+    const indexMap: number[] = [];
+    handles.forEach((h, i) => {
+      if (h.group) {
+        proxies.push(h.group);
+        indexMap.push(i);
       }
-
-      const loadProgress = Math.min(
-        1,
-        elapsed / BOTTLE_LOAD_DURATION_MS,
-      );
-      const eased = easeOutCubic(loadProgress);
-      const scale = 0.4 + 0.6 * eased;
-      slot.group.scale.setScalar(scale);
-      setGroupOpacity(slot.group, eased);
-
-      slot.group.position.x =
-        slot.basePosition.x + slot.exitDirection * heroProgress * HERO_EXIT_DISTANCE;
-
-      const bobOffset =
-        Math.sin(nowMs * slot.bobFreq + slot.bobPhase) * BOB_AMPLITUDE;
-      slot.group.position.y = slot.basePosition.y + bobOffset;
-
-      const isDragging = dragState.index === bottles.indexOf(slot);
-      if (!isDragging) {
-        slot.rotationX += (slot.targetX - slot.rotationX) * BOTTLE_REST_LERP;
-        slot.rotationY += (slot.targetY - slot.rotationY) * BOTTLE_REST_LERP;
-        slot.targetX = slot.restTilt;
-        slot.targetY = slot.restY;
-        slot.rotationY += scrollRotationDelta + BOTTLE_IDLE_SPIN;
-      }
-      slot.group.rotation.x = slot.rotationX;
-      slot.group.rotation.y = slot.rotationY;
-
-      if (slot.proxy) {
-        slot.proxy.position.copy(slot.group.position);
-        slot.proxy.quaternion.copy(slot.group.quaternion);
+    });
+    if (proxies.length === 0) return -1;
+    const hits = raycaster.current.intersectObjects(proxies, true);
+    if (hits.length === 0) return -1;
+    const hit = hits[0].object;
+    for (let i = 0; i < proxies.length; i++) {
+      let cur: THREE.Object3D | null = hit;
+      while (cur) {
+        if (cur === proxies[i]) return indexMap[i];
+        cur = cur.parent;
       }
     }
+    return -1;
+  };
 
-    loader.load(
-      "/iv-model-3d.glb",
-      (gltf) => {
-        const model = gltf.scene;
-        fitToBox(model, IV_BAG_SIZE);
-
-        model.traverse((obj) => {
-          const mesh = obj as THREE.Mesh;
-          if (mesh.isMesh && mesh.material) {
-            const mats = Array.isArray(mesh.material)
-              ? mesh.material
-              : [mesh.material];
-            mats.forEach((m) => {
-              m.transparent = true;
-              m.opacity = 0;
-              ivMaterials.push(m);
-            });
-          }
-        });
-
-        const pivot = new THREE.Group();
-        pivot.add(model);
-        pivot.rotation.y = 0;
-        pivot.position.y = IV_DROP_FROM_Y;
-        scene.add(pivot);
-        ivPivot = pivot;
-        ivLoadStartedAt = performance.now();
-        setIsReady(true);
-
-        bottles.forEach(loadBottle);
-      },
-      undefined,
-      () => {
-        setHasError(true);
-      },
-    );
-
-    function updateIvAnimation(nowMs: number) {
-      if (!ivPivot || ivLoadStartedAt === null) return;
-
-      if (ivSettleComplete) {
-        ivSpinY += IV_IDLE_SPIN;
-        ivPivot.rotation.set(0, ivRestingTilt + ivSpinY, 0);
-        ivPivot.position.copy(ivRestingPosition);
-        return;
-      }
-
-      const elapsed = nowMs - ivLoadStartedAt;
-      const progress = Math.min(1, elapsed / IV_LOAD_DURATION_MS);
-      const eased = easeOutCubic(progress);
-      ivPivot.position.y = IV_DROP_FROM_Y * (1 - eased);
-      ivMaterials.forEach((m) => {
-        m.opacity = eased;
-      });
-      if (progress >= 1 && ivSettleStartedAt === null) {
-        ivSettleStartedAt = nowMs;
-      }
-      if (ivSettleStartedAt !== null && !ivSettleComplete) {
-        const settleProgress = Math.min(
-          1,
-          (nowMs - ivSettleStartedAt) / IV_SETTLE_DURATION_MS,
-        );
-        const settleEased = easeOutCubic(settleProgress);
-        ivPivot.rotation.y = ivRestingTilt * settleEased;
-        if (settleProgress >= 1) ivSettleComplete = true;
-      }
-    }
-
-    function getHoveredBottleIndex(clientX: number, clientY: number): number {
-      const c = container;
-      if (!c) return -1;
-      const rect = c.getBoundingClientRect();
-      pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointerNdc, camera);
-      const proxies = bottles
-        .map((b) => b.proxy)
-        .filter((p): p is THREE.Mesh => p !== null);
-      const hits = raycaster.intersectObjects(proxies, false);
-      if (hits.length === 0) return -1;
-      const hit = hits[0];
-      const idx = hit.object.userData.bottleIndex;
-      return typeof idx === "number" ? idx : -1;
-    }
-
-    const dragState = {
-      index: -1,
-      startX: 0,
-      startY: 0,
-      startRotX: 0,
-      startRotY: 0,
-      pointerId: -1,
-    };
-
-    let pendingPointerMove: { x: number; y: number } | null = null;
-    let pointerMoveRafId = 0;
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (dragState.index >= 0) {
-        if (pendingPointerMove === null) {
-          pendingPointerMove = { x: e.clientX, y: e.clientY };
-          pointerMoveRafId = requestAnimationFrame(processPendingPointerMove);
-        } else {
-          pendingPointerMove.x = e.clientX;
-          pendingPointerMove.y = e.clientY;
-        }
-        return;
-      }
-
-      const idx = getHoveredBottleIndex(e.clientX, e.clientY);
-      container.style.cursor = idx >= 0 ? "grab" : "default";
-    };
-
-    function processPendingPointerMove() {
-      pointerMoveRafId = 0;
-      if (!pendingPointerMove || dragState.index < 0) return;
-      const slot = bottles[dragState.index];
-      if (!slot) return;
-      const dx = pendingPointerMove.x - dragState.startX;
-      const dy = pendingPointerMove.y - dragState.startY;
-      slot.targetY = dragState.startRotY + dx * DRAG_SENSITIVITY;
-      slot.targetX = dragState.startRotX + dy * DRAG_SENSITIVITY;
-      slot.rotationY = slot.targetY;
-      slot.rotationX = slot.targetX;
-      if (container) container.style.cursor = "grabbing";
-      pendingPointerMove = null;
-    }
+  useEffect(() => {
+    if (!wrapperRef.current) return;
+    const dom = wrapperRef.current;
 
     const handlePointerDown = (e: PointerEvent) => {
-      const idx = getHoveredBottleIndex(e.clientX, e.clientY);
+      const idx = pickBottleFromEvent(e.clientX, e.clientY);
       if (idx < 0) return;
-      const slot = bottles[idx];
-      if (!slot || !slot.loaded) return;
-      dragState.index = idx;
-      dragState.startX = e.clientX;
-      dragState.startY = e.clientY;
-      dragState.startRotX = slot.rotationX;
-      dragState.startRotY = slot.rotationY;
-      dragState.pointerId = e.pointerId;
-      try {
-        container.setPointerCapture(e.pointerId);
-      } catch {
-        // ignore
-      }
-      container.style.cursor = "grabbing";
+      draggingIndex.current = idx;
+      const handle = [bottle1Handle.current, bottle2Handle.current][idx];
+      const s = handle.state;
+      s.dragging = true;
+      s.startRotationX = s.targetX;
+      s.startRotationY = s.targetY;
+      dom.setPointerCapture(e.pointerId);
+      dom.style.cursor = "grabbing";
       e.preventDefault();
     };
 
-    const handlePointerUp = (_e: PointerEvent) => {
-      if (dragState.index < 0) return;
+    const handlePointerMove = (e: PointerEvent) => {
+      if (draggingIndex.current < 0) {
+        const idx = pickBottleFromEvent(e.clientX, e.clientY);
+        dom.style.cursor = idx >= 0 ? "grab" : "default";
+        return;
+      }
+      const dx = e.movementX;
+      const dy = e.movementY;
+      const handle = [bottle1Handle.current, bottle2Handle.current][draggingIndex.current];
+      const s = handle.state;
+      s.targetY = s.startRotationY + dx * DRAG_SENSITIVITY * 5;
+      s.targetX = s.startRotationX + dy * DRAG_SENSITIVITY * 5;
+      s.rotationY = s.targetY;
+      s.rotationX = s.targetX;
+    };
+
+    const handlePointerUp = (e: PointerEvent) => {
+      if (draggingIndex.current < 0) return;
       try {
-        if (container.hasPointerCapture(dragState.pointerId)) {
-          container.releasePointerCapture(dragState.pointerId);
+        if (dom.hasPointerCapture(e.pointerId)) {
+          dom.releasePointerCapture(e.pointerId);
         }
       } catch {
         // ignore
       }
-      const slot = bottles[dragState.index];
-      dragState.index = -1;
-      container.style.cursor = "default";
-      if (slot) {
-        slot.targetX = slot.restTilt;
-        slot.targetY = slot.restY;
-      }
-      if (pendingPointerMove) {
-        pendingPointerMove = null;
-        if (pointerMoveRafId) {
-          cancelAnimationFrame(pointerMoveRafId);
-          pointerMoveRafId = 0;
-        }
-      }
+      const handle = [bottle1Handle.current, bottle2Handle.current][draggingIndex.current];
+      const s = handle.state;
+      s.dragging = false;
+      s.targetX = s.restTilt;
+      s.targetY = s.restY;
+      draggingIndex.current = -1;
+      dom.style.cursor = "default";
     };
 
     const handlePointerLeave = () => {
-      if (dragState.index >= 0) return;
-      container.style.cursor = "default";
-    };
-
-    container.addEventListener("pointermove", handlePointerMove);
-    container.addEventListener("pointerdown", handlePointerDown);
-    container.addEventListener("pointerup", handlePointerUp);
-    container.addEventListener("pointercancel", handlePointerUp);
-    container.addEventListener("pointerleave", handlePointerLeave);
-
-    let rafId = 0;
-    const tick = () => {
-      rafId = requestAnimationFrame(tick);
-      const nowMs = performance.now();
-
-      const currentScrollY = window.scrollY;
-      const scrollDelta = currentScrollY - lastScrollY;
-      lastScrollY = currentScrollY;
-      const scrollRotationDelta = scrollDelta * SCROLL_ROTATION_FACTOR;
-
-      const heroProgress = Math.min(
-        1,
-        Math.max(0, currentScrollY / window.innerHeight),
-      );
-
-      if (ivPivot) {
-        updateIvAnimation(nowMs);
+      if (draggingIndex.current < 0) {
+        dom.style.cursor = "default";
       }
-
-      bottles.forEach((slot) =>
-        updateBottleAnimation(slot, nowMs, scrollRotationDelta, heroProgress),
-      );
-
-      renderer.render(scene, camera);
     };
-    tick();
 
-    const resizeObserver = new ResizeObserver(() => {
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      if (w === 0 || h === 0) return;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    });
-    resizeObserver.observe(container);
-
+    dom.addEventListener("pointerdown", handlePointerDown);
+    dom.addEventListener("pointermove", handlePointerMove);
+    dom.addEventListener("pointerup", handlePointerUp);
+    dom.addEventListener("pointercancel", handlePointerUp);
+    dom.addEventListener("pointerleave", handlePointerLeave);
     return () => {
-      cancelAnimationFrame(rafId);
-      if (pointerMoveRafId) cancelAnimationFrame(pointerMoveRafId);
-      resizeObserver.disconnect();
-      container.removeEventListener("pointermove", handlePointerMove);
-      container.removeEventListener("pointerdown", handlePointerDown);
-      container.removeEventListener("pointerup", handlePointerUp);
-      container.removeEventListener("pointercancel", handlePointerUp);
-      container.removeEventListener("pointerleave", handlePointerLeave);
-      if (renderer.domElement.parentElement === container) {
-        container.removeChild(renderer.domElement);
-      }
-      renderer.dispose();
-      scene.traverse((obj) => {
-        const mesh = obj as THREE.Mesh;
-        if (mesh.geometry) mesh.geometry.dispose();
-        const mat = mesh.material as
-          | THREE.Material
-          | THREE.Material[]
-          | undefined;
-        if (mat) {
-          if (Array.isArray(mat)) {
-            mat.forEach((m) => m.dispose());
-          } else {
-            mat.dispose();
-          }
-        }
-      });
+      dom.removeEventListener("pointerdown", handlePointerDown);
+      dom.removeEventListener("pointermove", handlePointerMove);
+      dom.removeEventListener("pointerup", handlePointerUp);
+      dom.removeEventListener("pointercancel", handlePointerUp);
+      dom.removeEventListener("pointerleave", handlePointerLeave);
     };
-  }, []);
+  }, [wrapperRef, camera, gl]);
+
+  useFrame(() => {
+    const scrollY = window.scrollY;
+    const scrollDelta = scrollY - lastScrollY.current;
+    lastScrollY.current = scrollY;
+    const scrollRotationDelta = scrollDelta * SCROLL_ROTATION_FACTOR;
+
+    const heroProgress = Math.min(1, Math.max(0, scrollY / window.innerHeight));
+
+    const now = performance.now();
+
+    const handles = [bottle1Handle.current, bottle2Handle.current];
+    handles.forEach((handle) => {
+      const g = handle.group;
+      if (!g) return;
+      const s = handle.state;
+
+      if (!s.dragging) {
+        s.rotationX += (s.targetX - s.rotationX) * BOTTLE_REST_LERP;
+        s.rotationY += (s.targetY - s.rotationY) * BOTTLE_REST_LERP;
+        s.targetX = s.restTilt;
+        s.targetY = s.restY;
+      }
+
+      const bobOffset = Math.sin(now * handle.bobFreq + handle.bobPhase) * BOB_AMPLITUDE;
+      g.position.x =
+        handle.basePosition[0] + handle.exitDirection * heroProgress * HERO_EXIT_DISTANCE;
+      g.position.y = handle.basePosition[1] + bobOffset;
+      g.position.z = handle.basePosition[2];
+
+      if (!s.dragging) {
+        s.rotationY += scrollRotationDelta + BOTTLE_IDLE_SPIN;
+      }
+
+      g.rotation.x = s.rotationX;
+      g.rotation.y = s.rotationY;
+    });
+  });
+
+  return (
+    <>
+      <IvBag />
+      <Bottle
+        url={BOTTLE_1_URL}
+        basePosition={[bottle1BaseX, 0.5, -0.4]}
+        exitDirection={-1}
+        loadDelayMs={BOTTLE_LOAD_DELAY_MS_1}
+        restTilt={BOTTLE_REST_TILT_LEFT}
+        restY={BOTTLE_REST_SPIN_LEFT}
+        bobPhase={BOB_PHASE_LEFT}
+        bobFreq={BOB_FREQ_LEFT}
+        handleRef={bottle1Handle}
+        mobile={isMobile}
+      />
+      <Bottle
+        url={BOTTLE_2_URL}
+        basePosition={[bottle2BaseX, -0.5, 0.3]}
+        exitDirection={1}
+        loadDelayMs={BOTTLE_LOAD_DELAY_MS_2}
+        restTilt={BOTTLE_REST_TILT_RIGHT}
+        restY={BOTTLE_REST_SPIN_RIGHT}
+        bobPhase={BOB_PHASE_RIGHT}
+        bobFreq={BOB_FREQ_RIGHT}
+        handleRef={bottle2Handle}
+        mobile={isMobile}
+      />
+    </>
+  );
+}
+
+interface HeroModelProps {
+  className?: string;
+}
+
+export default function HeroModel({ className }: HeroModelProps) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [hasError, setHasError] = useState(false);
 
   return (
     <div
-      ref={containerRef}
+      ref={wrapperRef}
       className={className ?? "relative w-full h-full"}
-      aria-hidden={!isReady}
-      role={hasError ? "presentation" : undefined}
-    />
+      style={{ touchAction: "none" }}
+    >
+      {hasError ? (
+        <img
+          src="/hero.png"
+          alt="Red Monk Wellness"
+          className="w-full h-full object-contain"
+        />
+      ) : (
+        <Canvas
+          camera={{ position: [0, 0.4, 8.0], fov: 38 }}
+          dpr={[1, 2]}
+          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          onError={() => setHasError(true)}
+        >
+          <RendererConfig />
+          <CameraSetup />
+          <ambientLight intensity={0.35} />
+          <directionalLight position={[5, 6, 4]} intensity={2.6} color="#fff1e0" />
+          <directionalLight position={[-5, 3, 3]} intensity={1.1} color="#b8d4ff" />
+          <directionalLight position={[0, 4, -6]} intensity={2.0} color="#ffffff" />
+          <Scene wrapperRef={wrapperRef} />
+        </Canvas>
+      )}
+    </div>
   );
 }

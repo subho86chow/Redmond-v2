@@ -37,7 +37,7 @@ export default function Header({ onBookNowClick, activeSection }: HeaderProps) {
   ];
 
   return (
-    <header className="fixed top-5 lg:top-10 left-0 w-full z-50 px-6 sm:px-10 lg:px-[clamp(80px,8vw,120px)]">
+    <header className="fixed top-5 lg:top-10 left-0 w-full z-50 px-5 sm:px-10 lg:px-20">
       <div className="w-full relative flex items-center justify-between h-14 mx-auto">
 
         {/* Logo — minimalist monogram */}

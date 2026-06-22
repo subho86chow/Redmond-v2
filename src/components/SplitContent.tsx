@@ -79,13 +79,13 @@ export default function SplitContent() {
   return (
     <section
       id="iv-menu"
-      className="relative h-[90vh] bg-transparent scroll-mt-14"
+      className="relative h-[90vh] px-5 sm:px-10 lg:px-20 bg-transparent scroll-mt-14"
     >
       <div
         ref={stickyRef}
         className="sticky top-0 left-0 w-full h-screen flex flex-col justify-center overflow-hidden"
       >
-        <div className="w-full px-5 sm:px-10 lg:px-20 py-8 flex flex-col space-y-8">
+        <div className="w-full py-10 flex flex-col space-y-8">
           
           {/* Header */}
           <div className="flex flex-col space-y-2">

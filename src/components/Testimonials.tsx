@@ -69,7 +69,7 @@ export default function Testimonials() {
       id="journal"
       className="bg-transparent py-20 px-5 sm:px-10 lg:px-20 relative scroll-mt-14"
     >
-      <div className="z-10 mx-auto max-w-6xl px-5">
+      <div className="z-10 mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
