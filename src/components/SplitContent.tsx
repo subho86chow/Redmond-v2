@@ -92,9 +92,6 @@ export default function SplitContent() {
                       </p>
                     </div>
                     <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap gap-1 items-center">
-                      <span className="text-sm font-mono font-bold text-neutral-900 bg-white/70 shadow-sm border border-neutral-200 px-2.5 py-0.5 rounded-full">
-                        {drip.price}
-                      </span>
                       <span className="text-[10px] font-mono text-white font-bold ml-auto group-hover:translate-x-1 transition-transform">
                         Details →
                       </span>
@@ -178,7 +175,6 @@ export default function SplitContent() {
                             <span className="text-[9px] font-mono font-extrabold tracking-wider bg-primary-red/10 text-primary-red px-2 py-0.5 rounded uppercase">
                               {drip.tag}
                             </span>
-                            <span className="text-xs font-mono font-extrabold text-neutral-900">{drip.price}</span>
                           </div>
                           <h6 className="text-sm font-bold text-neutral-950">{drip.name}</h6>
                           <p className="text-xs text-warm-muted mt-1 leading-relaxed">{drip.description}</p>
@@ -279,15 +275,7 @@ export default function SplitContent() {
                     ))}
                   </div>
                 </div>
-                <div className="flex justify-between items-center pt-4 border-t border-neutral-100 mt-6">
-                  <div className="flex flex-col">
-                    <span className="text-[9.5px] font-mono text-warm-muted/70 uppercase">
-                      Investment
-                    </span>
-                    <span className="text-lg font-mono font-extrabold text-neutral-900">
-                      {selectedDripDetails.price}
-                    </span>
-                  </div>
+                <div className="flex justify-end items-center pt-4 border-t border-neutral-100 mt-6">
                   <button
                     onClick={() => {
                       setSelectedDripDetails(null);

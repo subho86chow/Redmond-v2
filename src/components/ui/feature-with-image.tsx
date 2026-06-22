@@ -16,13 +16,10 @@ function Feature() {
           <div className="flex gap-4 pl-0 lg:pl-10 flex-col flex-1">
             <div className="flex gap-2 flex-col">
               <h2 className="text-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight text-left">
-                This is the start of something new
+                Modern Wellness, Personalized for You
               </h2>
               <p className="text-xs sm:text-base text-white/80 leading-relaxed font-bold max-w-xl text-left">
-                Managing a small business today is already tough. Avoid further
-                complications by ditching outdated, tedious trade methods. Our
-                goal is to streamline SMB trade, making it easier and faster than
-                ever.
+                At Red Monk Wellness, we combine medical expertise with personalized care to support your wellness, recovery, beauty, and performance goals. Every treatment is thoughtfully designed around your unique needs and delivered by qualified healthcare professionals in a safe and comfortable environment.
               </p>
             </div>
           </div>

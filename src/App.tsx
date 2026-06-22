@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { ShaderGradient, ShaderGradientCanvas } from "@shadergradient/react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
@@ -73,43 +74,65 @@ export default function App() {
 
   return (
     <div className="relative text-white antialiased flex flex-col selection:bg-primary-red/30 selection:text-white overflow-x-hidden bg-black">
-      {/* ── FIXED FULL-PAGE BACKGROUND ── */}
-      {/* Desktop/Tablet */}
-      <img
-        src="/bg-big.png"
-        alt=""
+      {/* ── FIXED FULL-PAGE SHADER GRADIENT BACKGROUND ── */}
+      <div
         aria-hidden="true"
-        className="hidden md:block fixed inset-0 w-full h-full object-cover object-center z-0"
-      />
-      {/* Mobile */}
-      <img
-        src="/bg-mobile.png"
-        alt=""
-        aria-hidden="true"
-        className="block md:hidden fixed inset-0 w-full h-full object-cover object-center z-0"
-      />
+        className="fixed inset-0 w-full h-full z-0 pointer-events-none"
+      >
+        <ShaderGradientCanvas
+          style={{ width: "100%", height: "100%" }}
+          pointerEvents="none"
+          envBasePath="https://ruucm.github.io/shadergradient/ui@0.0.0/assets/hdr/"
+        >
+<ShaderGradient
+  animate="on"
+  axesHelper="off"
+  brightness={1.3}
+  cAzimuthAngle={180}
+  cDistance={3.6}
+  cPolarAngle={90}
+  cameraZoom={1}
+  color1="#ff858d"
+  color2="#e71e1e"
+  color3="#ff5c59"
+  destination="onCanvas"
+  embedMode="off"
+  envPreset="city"
+  format="gif"
+  fov={45}
+  frameRate={10}
+  gizmoHelper="hide"
+  grain="off"
+  lightType="3d"
+  pixelDensity={1}
+  positionX={-1.4}
+  positionY={0}
+  positionZ={0}
+  range="disabled"
+  rangeEnd={40}
+  rangeStart={0}
+  reflection={0.1}
+  rotationX={0}
+  rotationY={10}
+  rotationZ={50}
+  shader="defaults"
+  type="waterPlane"
+  uAmplitude={1}
+  uDensity={1.3}
+  uFrequency={5.5}
+  uSpeed={0.1}
+  uStrength={4}
+  uTime={0}
+  wireframe={false}
+/>
+        </ShaderGradientCanvas>
+      </div>
 
       {/* Ambient glow overlay */}
       <div className="fixed inset-0 hero-ambient-glow z-[1]" />
 
       {/* Vertical lines pattern */}
       <div className="fixed inset-0 hero-vertical-lines opacity-25 z-[1]" />
-
-      {/* Cinematic vignette */}
-      <div
-        className="fixed inset-0 pointer-events-none z-[1]"
-        style={{
-          boxShadow: `
-            inset 0 0 120px rgba(0,0,0,0.85),
-            inset 0 0 300px rgba(0,0,0,0.5),
-            inset 0 0 600px rgba(0,0,0,0.3)
-          `,
-        }}
-      />
-
-      {/* Dark gradient overlays for readability */}
-      <div className="fixed inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/30 pointer-events-none z-[1]" />
-      <div className="fixed inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none z-[1]" />
 
       {/* Content layered above background */}
       <div className="relative z-10 flex flex-col min-h-screen">

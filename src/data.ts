@@ -56,7 +56,6 @@ export const popularDripsData: IVDrip[] = [
     name: "The Monk's Elixir",
     tag: "Daily Energy & Recovery",
     description: "A balanced blend of essential vitamins and minerals designed to support energy, hydration, and overall wellbeing.",
-    price: "₹8,500",
     benefits: ["Sustained Energy", "Daily Hydration", "Wellness Support"]
   },
   {
@@ -64,7 +63,6 @@ export const popularDripsData: IVDrip[] = [
     name: "NAD+ Longevity Therapy",
     tag: "Focus • Recovery • Vitality",
     description: "A premium wellness therapy designed to support healthy aging, mental clarity, and cellular wellness.",
-    price: "₹18,000",
     benefits: ["Mental Clarity", "Healthy Aging", "Cellular Wellness"]
   },
   {
@@ -72,7 +70,6 @@ export const popularDripsData: IVDrip[] = [
     name: "Glutathione Glow",
     tag: "Radiance From Within",
     description: "An antioxidant-rich therapy that supports healthy skin and overall wellness.",
-    price: "₹9,500",
     benefits: ["Skin Radiance", "Antioxidant Support", "Wellness Boost"]
   },
   {
@@ -80,7 +77,6 @@ export const popularDripsData: IVDrip[] = [
     name: "Executive Focus",
     tag: "Clarity & Performance",
     description: "Designed for busy professionals seeking enhanced focus, productivity, and sustained energy.",
-    price: "₹7,200",
     benefits: ["Sharper Focus", "Sustained Energy", "Productivity Support"]
   },
   {
@@ -88,7 +84,6 @@ export const popularDripsData: IVDrip[] = [
     name: "Immune Support Therapy",
     tag: "Everyday Wellness",
     description: "A targeted nutrient blend designed to support your body's natural defenses and recovery.",
-    price: "₹8,000",
     benefits: ["Immune Support", "Recovery Boost", "Daily Resilience"]
   }
 ];

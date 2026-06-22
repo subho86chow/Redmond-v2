@@ -6,7 +6,7 @@ import * as THREE from "three";
 
 const { SRGBColorSpace, ACESFilmicToneMapping, MathUtils } = THREE;
 
-const IV_BAG_URL = "/iv-model-3d.glb";
+const IV_BAG_URL = "/iv-light.glb";
 const BOTTLE_1_URL = "/medicine-bottle-1.glb";
 const BOTTLE_2_URL = "/medicine-bottle-2.glb";
 

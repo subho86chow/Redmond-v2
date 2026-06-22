@@ -15,7 +15,6 @@ export interface IVDrip {
   id: string;
   name: string;
   description: string;
-  price: string;
   tag: string;
   benefits: string[];
 }
