@@ -40,7 +40,6 @@ export default function Header({ onBookNowClick, activeSection }: HeaderProps) {
     <header className="fixed top-5 lg:top-10 left-0 w-full z-50 px-5 sm:px-10 lg:px-20">
       <div className="w-full relative flex items-center justify-between h-14 mx-auto">
 
-        {/* Logo — minimalist monogram */}
         <a
           id="brand-logo-link"
           href="#home"
@@ -53,30 +52,40 @@ export default function Header({ onBookNowClick, activeSection }: HeaderProps) {
           />
         </a>
 
-        {/* Desktop centered pill nav */}
         <nav className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2">
-          <div className={`flex items-center rounded-full px-2 py-1 border transition-all duration-300 ${
-            isScrolled
-              ? "bg-black/30 backdrop-blur-xl border-white/10 shadow-lg"
-              : "bg-black/20 backdrop-blur-xl border-white/8"
-          }`}>
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.12em] font-medium transition-all duration-200 ${
-                  activeSection === link.href.slice(1) || (activeSection === "home" && link.name === "Home")
-                    ? "text-white bg-white/10"
-                    : "text-white/50 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
+          <motion.div
+            className={`flex items-center justify-center rounded-full py-1 border overflow-hidden transition-colors duration-300 ${
+              isScrolled
+                ? "bg-black/30 backdrop-blur-xl border-white/10 shadow-lg"
+                : "bg-black/20 backdrop-blur-xl border-white/8"
+            }`}
+            initial={{ width: 64 }}
+            animate={{ width: 430 }}
+            transition={{ type: "spring", bounce: 0.16, delay: 0.5 }}
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.75, duration: 0.3 }}
+              className="flex items-center"
+            >
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`px-3 py-2 rounded-full text-[12px] uppercase tracking-[0.12em] font-medium whitespace-nowrap transition-all duration-200 ${
+                    activeSection === link.href.slice(1) || (activeSection === "home" && link.name === "Home")
+                      ? "text-white bg-white/10"
+                      : "text-white/50 hover:text-white hover:bg-white/5"
+                  }`}
+                >
+                  {link.name}
+                </a>
+              ))}
+            </motion.div>
+          </motion.div>
         </nav>
 
-        {/* Mobile hamburger */}
         <div className="flex lg:hidden items-center">
           <button
             id="mobile-menu-trigger"
@@ -89,7 +98,6 @@ export default function Header({ onBookNowClick, activeSection }: HeaderProps) {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div

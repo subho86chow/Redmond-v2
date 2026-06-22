@@ -84,47 +84,47 @@ export default function App() {
           pointerEvents="none"
           envBasePath="https://ruucm.github.io/shadergradient/ui@0.0.0/assets/hdr/"
         >
-<ShaderGradient
-  animate="on"
-  axesHelper="off"
-  brightness={1.3}
-  cAzimuthAngle={180}
-  cDistance={3.6}
-  cPolarAngle={90}
-  cameraZoom={1}
-  color1="#ff858d"
-  color2="#e71e1e"
-  color3="#ff5c59"
-  destination="onCanvas"
-  embedMode="off"
-  envPreset="city"
-  format="gif"
-  fov={45}
-  frameRate={10}
-  gizmoHelper="hide"
-  grain="off"
-  lightType="3d"
-  pixelDensity={1}
-  positionX={-1.4}
-  positionY={0}
-  positionZ={0}
-  range="disabled"
-  rangeEnd={40}
-  rangeStart={0}
-  reflection={0.1}
-  rotationX={0}
-  rotationY={10}
-  rotationZ={50}
-  shader="defaults"
-  type="waterPlane"
-  uAmplitude={1}
-  uDensity={1.3}
-  uFrequency={5.5}
-  uSpeed={0.1}
-  uStrength={4}
-  uTime={0}
-  wireframe={false}
-/>
+        <ShaderGradient
+          animate="on"
+          axesHelper="off"
+          brightness={1.2}
+          cAzimuthAngle={180}
+          cDistance={3.6}
+          cPolarAngle={90}
+          cameraZoom={1}
+          color1="#CE615A"
+          color2="#F5C4BE"
+          color3="#F5C4BE"
+          destination="onCanvas"
+          embedMode="off"
+          envPreset="city"
+          format="gif"
+          fov={45}
+          frameRate={10}
+          gizmoHelper="hide"
+          grain="off"
+          lightType="3d"
+          pixelDensity={1}
+          positionX={-1.4}
+          positionY={0}
+          positionZ={0}
+          range="disabled"
+          rangeEnd={40}
+          rangeStart={0}
+          reflection={0.1}
+          rotationX={0}
+          rotationY={10}
+          rotationZ={50}
+          shader="defaults"
+          type="plane"
+          uAmplitude={1}
+          uDensity={1.3}
+          uFrequency={5.5}
+          uSpeed={0.4}
+          uStrength={4}
+          uTime={0}
+          wireframe={false}
+        />
         </ShaderGradientCanvas>
       </div>
 
