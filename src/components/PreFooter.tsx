@@ -27,8 +27,8 @@ export default function PreFooter() {
     fullName: "",
     emailAdd: "",
     mobilePhone: "",
-    selectedService: "Myers' Cleanse IV",
-    preferredLocation: "Mumbai - Bandra West",
+    selectedService: "Wellness Drip Consultation",
+    preferredLocation: "Mumbai",
     preferredDate: "",
     notes: "",
   });
@@ -54,8 +54,8 @@ export default function PreFooter() {
       fullName: "",
       emailAdd: "",
       mobilePhone: "",
-      selectedService: "Myers' Cleanse IV",
-      preferredLocation: "Mumbai - Bandra West",
+      selectedService: "Wellness Drip Consultation",
+      preferredLocation: "Mumbai",
       preferredDate: "",
       notes: "",
     });
@@ -82,13 +82,13 @@ export default function PreFooter() {
             
             <div className="space-y-2">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-white/70">
-                Reserve Your Slot
+                Book Your Consultation
               </span>
-              <h3 className="text-display text-xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]">
-                Schedule Infusion
+              <h3 className="text-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+                Start Your Wellness Journey
               </h3>
-              <p className="text-xs text-white/80 leading-relaxed font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
-                Complete our rapid intake query. A cellular specialist will call within 12 minutes to screen your health history.
+              <p className="text-xs sm:text-base text-white/80 leading-relaxed font-bold">
+                Speak with our team and discover the treatment plan that's right for you.
               </p>
             </div>
 
@@ -166,12 +166,11 @@ export default function PreFooter() {
                           onChange={(e) => setFormData({ ...formData, selectedService: e.target.value })}
                           className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-white/20 bg-white/10 text-white focus:outline-none focus:border-cta-red transition-all [&>option]:bg-neutral-900 [&>option]:text-white"
                         >
-                          <option>Myers' Cleanse IV (The Monk's Elixir)</option>
-                          <option>NAD+ Cellular Longevity (Premium)</option>
-                          <option>Glutathione Skin Radiance</option>
-                          <option>Vitamin Shots Injection</option>
-                          <option>Laser Resurfacing Treatment</option>
-                          <option>Anti-Wrinkle Botox Suite</option>
+                          <option>Wellness Drip Consultation</option>
+                          <option>Vitamin Shots</option>
+                          <option>Aesthetic Treatment</option>
+                          <option>Wellness Plan</option>
+                          <option>Not Sure Yet</option>
                         </select>
                       </div>
                       <div>
@@ -183,15 +182,15 @@ export default function PreFooter() {
                           onChange={(e) => setFormData({ ...formData, preferredLocation: e.target.value })}
                           className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-white/20 bg-white/10 text-white focus:outline-none focus:border-cta-red transition-all [&>option]:bg-neutral-900 [&>option]:text-white"
                         >
-                          <option>Mumbai - Bandra West</option>
-                          <option>Kolkata - Salt Lake Sec V</option>
+                          <option>Mumbai</option>
+                          <option>Kolkata</option>
                         </select>
                       </div>
                     </div>
 
                     <div>
                       <label className="block text-[11px] font-mono uppercase text-white/90 font-bold mb-1">
-                        Select Appointment Date <span className="text-primary-red">*</span>
+                        Preferred Date <span className="text-primary-red">*</span>
                       </label>
                       <input
                         type="date"
@@ -204,13 +203,13 @@ export default function PreFooter() {
 
                     <div>
                       <label className="block text-[11px] font-mono uppercase text-white/90 font-bold mb-1">
-                        Clinician Notes (Allergies or target goals)
+                        Health Goals or Notes
                       </label>
                       <textarea
                         rows={2}
                         value={formData.notes}
                         onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                        placeholder="State any specific health goals or vascular concerns..."
+                        placeholder="Share any wellness goals or questions you'd like to discuss..."
                         className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-white/20 bg-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-cta-red transition-all font-sans resize-none"
                       />
                     </div>
@@ -220,11 +219,11 @@ export default function PreFooter() {
                       className="w-full bg-white hover:bg-white/90 text-black py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 cursor-pointer shadow-lg shadow-white/5"
                     >
                       <Send className="w-3.5 h-3.5" />
-                      <span>Submit Secure Booking Intake</span>
+                      <span>Submit Enquiry</span>
                     </button>
                     
                     <p className="text-[10px] text-center text-white/70">
-                      🔒 HIPAA compliant. We protect client physiological parameters.
+                      Your information is kept private and secure.
                     </p>
                   </motion.form>
                 ) : (
@@ -239,37 +238,37 @@ export default function PreFooter() {
                     </div>
                     <div>
                       <h4 className="text-display text-lg font-bold text-white">
-                        Vascular Intake Successful!
+                        Thank you for reaching out.
                       </h4>
                       <p className="text-xs text-white/80 mt-2 leading-relaxed">
-                        Thank you, <strong className="text-white">{formData.fullName}</strong>. Your clinical request has been registered under medical priority queue.
+                        We've received your enquiry, <strong className="text-white">{formData.fullName}</strong>. Our team will be in touch shortly to help plan your visit.
                       </p>
                     </div>
 
                     <div className="bg-white/5 px-5 py-4 rounded-xl border border-white/10 max-w-sm w-full divide-y divide-white/10 space-y-1">
                       <div className="flex justify-between items-center text-xs py-1.5">
-                        <span className="text-white/70">Security Slip ID:</span>
+                        <span className="text-white/70">Reference:</span>
                         <strong className="font-mono text-primary-red">{bookingConfirmation}</strong>
                       </div>
                       <div className="flex justify-between items-center text-xs py-1.5">
-                        <span className="text-white/70">Clinic Choice:</span>
+                        <span className="text-white/70">Location:</span>
                         <span className="font-semibold text-white text-right">{formData.preferredLocation}</span>
                       </div>
                       <div className="flex justify-between items-center text-xs py-1.5">
-                        <span className="text-white/70">Scheduled Date:</span>
+                        <span className="text-white/70">Preferred Date:</span>
                         <span className="font-mono font-semibold text-white">{formData.preferredDate}</span>
                       </div>
                     </div>
 
                     <p className="text-[11px] text-white/80 max-w-xs leading-normal">
-                      A certified Aesthetic Practitioner will dial <strong className="text-white">{formData.mobilePhone}</strong> shortly to align pre-Screen testing requirements.
+                      A member of our team will connect with you at <strong className="text-white">{formData.mobilePhone}</strong> to confirm the details.
                     </p>
 
                     <button
                       onClick={handleReset}
                       className="text-xs text-primary-red font-bold hover:underline cursor-pointer"
                     >
-                      Book Another Protocol
+                      Submit Another Enquiry
                     </button>
                   </motion.div>
                 )}
@@ -292,13 +291,13 @@ export default function PreFooter() {
             
             <div className="space-y-2">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-white/70">
-                Location Network
+                Our Locations
               </span>
-              <h3 className="text-display text-xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]">
-                Experience Clinics
+              <h3 className="text-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+                Visit Red Monk Wellness
               </h3>
-              <p className="text-xs text-white/80 leading-relaxed font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
-                Step into high-end clinical lounges styled for silence and full vascular refreshment.
+              <p className="text-xs sm:text-base text-white/80 leading-relaxed font-bold">
+                Find us in Mumbai and Kolkata.
               </p>
             </div>
 
@@ -343,7 +342,7 @@ export default function PreFooter() {
                     rel="noreferrer"
                     className="bg-white hover:bg-white/90 text-black px-4 py-2.5 rounded-full text-[11px] font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center space-x-1 mt-2 cursor-pointer shadow-lg shadow-white/5"
                   >
-                    <span>Get Route Directions</span>
+                    <span>Get Directions</span>
                     <Compass className="w-3 h-3 ml-1" />
                   </a>
                                     <a
@@ -400,7 +399,7 @@ export default function PreFooter() {
                     rel="noreferrer"
                     className="bg-white hover:bg-white/90 text-black px-4 py-2.5 rounded-full text-[11px] font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center space-x-1 mt-2 cursor-pointer shadow-lg shadow-white/5"
                   >
-                    <span>Get Route Directions</span>
+                    <span>Get Directions</span>
                     <Compass className="w-3 h-3 ml-1" />
                   </a>
                                     <a

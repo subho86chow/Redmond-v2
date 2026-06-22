@@ -71,9 +71,9 @@ export default function Hero({ onBookDripClick }: HeroProps) {
               className="text-sm lg:text-base text-white/70 leading-relaxed font-light tracking-tight text-left"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.45, ease: EASE_OUT }}
+              transition={{ duration: 0.7, delay: 0.55, ease: EASE_OUT }}
             >
-              We merge clinical precision with high-end aesthetic therapeutics to optimize cellular wellness and vitality.
+              Personalized IV therapies and advanced aesthetic treatments designed to help you feel energized, look radiant, and live at your best.
             </motion.p>
 
             <motion.div
@@ -133,7 +133,7 @@ export default function Hero({ onBookDripClick }: HeroProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          {["Cellular Optimization", "Medical Aesthetics", "Longevity Protocols"].map((tag) => (
+          {["Wellness", "Beauty", "Longevity"].map((tag) => (
             <span
               key={tag}
               className="px-3 py-1 rounded-full text-[10px] uppercase tracking-wider bg-white/5 border border-white/10 text-white/60 font-mono"
@@ -162,7 +162,7 @@ export default function Hero({ onBookDripClick }: HeroProps) {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.4 }}
         >
-          <h1 className="text-display font-bold leading-[0.85] text-white text-[clamp(2.8rem,10vw,4.5rem)] tracking-tight drop-shadow-2xl">
+          <h1 className="text-display font-bold leading-[0.85] text-white text-[clamp(2.8rem,10vw,4.5rem)] tracking-tight">
             <span className="block font-display">SADA</span>
             <span className="block font-display mt-1.5 italic font-semibold">SUNDAR RAHO</span>
           </h1>
@@ -176,7 +176,7 @@ export default function Hero({ onBookDripClick }: HeroProps) {
           transition={{ duration: 0.6, delay: 0.55 }}
         >
           <p className="text-sm text-white/70 font-light leading-relaxed">
-            Red Monk is a premium clinical sanctuary merging advanced cellular optimization, longevity protocols, and medical aesthetics to restore systemic vitality.
+            Personalized IV therapies and advanced aesthetic treatments designed to help you feel energized, look radiant, and live at your best.
           </p>
           <button
             onClick={onBookDripClick}

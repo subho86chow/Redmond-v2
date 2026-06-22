@@ -1,7 +1,7 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Plus, ShieldAlert, Sparkles, X, Check, Droplet } from "lucide-react";
 import { popularDripsData, beautyTreatmentsData } from "../data";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
 import { IVDrip } from "../types";
 import GlassCard from "./GlassCard";
 
@@ -9,22 +9,16 @@ export default function SplitContent() {
   const [isDripCatalogOpen, setIsDripCatalogOpen] = useState(false);
   const [selectedDripDetails, setSelectedDripDetails] = useState<IVDrip | null>(null);
 
+  const targetRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
-  const scrollRangeRef = useRef(1200);
-  const [x, setX] = useState(0);
-  const currentX = useRef(0);
-  const touchStartX = useRef(0);
-  const wheelMultiplier = useRef(1.0);
+  const [scrollRange, setScrollRange] = useState(1200);
 
   useEffect(() => {
     const handleResize = () => {
       if (trackRef.current) {
         const trackWidth = trackRef.current.scrollWidth;
         const viewportWidth = window.innerWidth;
-        const range = Math.max(0, trackWidth - viewportWidth + 80);
-        scrollRangeRef.current = range;
-        wheelMultiplier.current = 1.0;
+        setScrollRange(Math.max(0, trackWidth - viewportWidth + 80));
       }
     };
     handleResize();
@@ -32,61 +26,28 @@ export default function SplitContent() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const handleWheel = useCallback((e: WheelEvent) => {
-    const maxTranslate = -scrollRangeRef.current;
-    const prev = currentX.current;
-    const next = Math.max(maxTranslate, Math.min(0, prev - e.deltaY * wheelMultiplier.current));
-    if ((prev > maxTranslate && e.deltaY > 0) || (prev < 0 && e.deltaY < 0)) {
-      e.preventDefault();
-      currentX.current = next;
-      setX(next);
-    }
-  }, []);
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ["end end", "start start"],
+  });
 
-  const handleTouchStart = useCallback((e: TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  }, []);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 40,
+    mass: 1,
+  });
 
-  const handleTouchMove = useCallback((e: TouchEvent) => {
-    const maxTranslate = -scrollRangeRef.current;
-    const prev = currentX.current;
-    const deltaX = touchStartX.current - e.touches[0].clientX;
-    const next = Math.max(maxTranslate, Math.min(0, prev - deltaX));
-    if ((prev > maxTranslate && deltaX > 0) || (prev < 0 && deltaX < 0)) {
-      e.preventDefault();
-      touchStartX.current = e.touches[0].clientX;
-      currentX.current = next;
-      setX(next);
-    }
-  }, []);
-
-  // Attach listeners to the sticky container
-  useEffect(() => {
-    const sticky = stickyRef.current;
-    if (!sticky) return;
-
-    sticky.addEventListener("wheel", handleWheel, { passive: false });
-    sticky.addEventListener("touchstart", handleTouchStart, { passive: true });
-    sticky.addEventListener("touchmove", handleTouchMove, { passive: false });
-
-    return () => {
-      sticky.removeEventListener("wheel", handleWheel);
-      sticky.removeEventListener("touchstart", handleTouchStart);
-      sticky.removeEventListener("touchmove", handleTouchMove);
-    };
-  }, [handleWheel, handleTouchStart, handleTouchMove]);
+  const x = useTransform(smoothProgress, [0, 1], [0, -scrollRange]);
 
   return (
     <section
       id="iv-menu"
-      className="relative h-[90vh] px-5 sm:px-10 lg:px-20 bg-transparent scroll-mt-14"
+      ref={targetRef}
+      className="relative h-[90vh] bg-transparent scroll-mt-14"
     >
-      <div
-        ref={stickyRef}
-        className="sticky top-0 left-0 w-full h-screen flex flex-col justify-center overflow-hidden"
-      >
-        <div className="w-full py-10 flex flex-col space-y-8">
-          
+      <div className="sticky top-0 left-0 w-full h-screen flex flex-col justify-center overflow-hidden">
+        <div className="w-full px-5 sm:px-10 lg:px-20 py-10 flex flex-col space-y-8">
+
           {/* Header */}
           <div className="flex flex-col space-y-2">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-white/70">
@@ -94,12 +55,12 @@ export default function SplitContent() {
             </span>
             <h3
               id="popular-drips-title"
-              className="text-display text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]"
+              className="text-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight"
             >
-              Most Popular IV Drips
+              Discover Our Most Popular Wellness Drips
             </h3>
-            <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-bold max-w-xl drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
-              Scroll down to discover our cell-level wellness formulations, engineered for bioavailability and recovery.
+            <p className="text-xs sm:text-base text-white/80 leading-relaxed font-bold max-w-xl">
+              Signature IV therapies thoughtfully formulated to support energy, recovery, radiance, and overall wellbeing.
             </p>
           </div>
 
@@ -120,7 +81,7 @@ export default function SplitContent() {
                     onClick={() => setSelectedDripDetails(drip)}
                     intensity="medium"
                     glowColor="neutral"
-                    className="group p-6 flex flex-col justify-between cursor-pointer h-full border border-white/20 hover:border-cta-red/40 transition-colors"
+                    className="group p-6 flex flex-col justify-between cursor-pointer h-auto border border-white/20 hover:border-cta-red/40 transition-colors"
                   >
                     <div className="space-y-3"> 
                       <h4 className="text-display text-base font-bold text-white leading-snug group-hover:text-white transition-colors duration-200">
@@ -149,7 +110,7 @@ export default function SplitContent() {
                   onClick={() => setIsDripCatalogOpen(true)}
                   intensity="low"
                   glowColor="blush"
-                  className="group p-6 flex flex-col items-center justify-center text-center cursor-pointer h-full border-dashed border-[#EDB7AF]/80"
+                  className="group p-6 flex flex-col items-center justify-center text-center cursor-pointer h-auto border-dashed border-[#EDB7AF]/80"
                 >
                   <div className="w-11 h-11 rounded-full bg-white/80 flex items-center justify-center text-red shadow-sm mb-3 group-hover:scale-105 transition-transform duration-300">
                     <Plus className="w-5 h-5 animate-pulse" />
@@ -158,10 +119,10 @@ export default function SplitContent() {
                     + View All
                   </h4>
                   <p className="text-xs text-white px-4 mt-2 font-light">
-                    Browse our full inventory of therapeutic vitamin boosts and target detox cocktails.
+                    Explore our complete menu of signature wellness therapies and beauty treatments.
                   </p>
                   <span className="text-[10px] font-mono tracking-widest text-white font-bold uppercase mt-4 group-hover:underline">
-                    Open Catalog Menu
+                    View All Therapies
                   </span>
                 </GlassCard>
               </div>
@@ -188,10 +149,10 @@ export default function SplitContent() {
                   </div>
                   <div>
                     <h4 className="text-display text-lg sm:text-xl font-extrabold tracking-tight">
-                      Therapeutic Treatment Menu
+                      Wellness Treatment Menu
                     </h4>
                     <p className="text-[10px] sm:text-xs text-white/80 font-mono tracking-wider uppercase">
-                      Comprehensive Protocols / Medical Grade 2026
+                      Signature Therapies & Beauty Treatments 2026
                     </p>
                   </div>
                 </div>
@@ -207,7 +168,7 @@ export default function SplitContent() {
                 <div className="space-y-4">
                   <h5 className="text-[11px] font-mono tracking-widest uppercase font-extrabold text-primary-red border-b border-light-blush/20 pb-1.5 flex items-center">
                     <span className="inline-block w-2 h-2 rounded-full bg-primary-red mr-2" />
-                    Hydration & Nutrient Infusion protocols (IV Menu)
+                    Hydration & Wellness Drip Therapies
                   </h5>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {popularDripsData.map((drip, idx) => (
@@ -237,7 +198,7 @@ export default function SplitContent() {
                 <div className="space-y-4">
                   <h5 className="text-[11px] font-mono tracking-widest uppercase font-extrabold text-primary-red border-b border-light-blush/20 pb-1.5 flex items-center">
                     <span className="inline-block w-2 h-2 rounded-full bg-primary-red mr-2" />
-                    Advanced Aesthetic Dermatology Menu
+                    Advanced Aesthetic Treatments
                   </h5>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {beautyTreatmentsData.map((treatment, idx) => (
@@ -268,7 +229,7 @@ export default function SplitContent() {
               <div className="bg-neutral-100 px-6 py-4 border-t border-neutral-200 text-center text-[10px] text-warm-muted flex items-center justify-center space-x-2 flex-shrink-0">
                 <ShieldAlert className="w-3.5 h-3.5 text-primary-red mr-1 flex-shrink-0" />
                 <span>
-                  All formulations are prepared in sterile class II environments under laminar hoods. Personal results may vary based on laboratory screenings.
+                  All treatments are administered by qualified wellness professionals in a safe and comfortable environment. Personal experiences may vary.
                 </span>
               </div>
             </motion.div>
@@ -295,7 +256,7 @@ export default function SplitContent() {
               </button>
               <div className="space-y-4">
                 <span className="inline-flex px-3 py-1 rounded bg-[#CD3134]/10 text-xs font-mono font-extrabold text-[#CD3134]">
-                  {selectedDripDetails.tag} infusion
+                  {selectedDripDetails.tag}
                 </span>
                 <h4 className="text-display text-xl sm:text-2xl font-bold text-neutral-900 leading-tight">
                   {selectedDripDetails.name}
@@ -305,7 +266,7 @@ export default function SplitContent() {
                 </p>
                 <div className="pt-3 border-t border-neutral-100">
                   <span className="text-[10px] font-mono text-neutral-400 uppercase font-semibold">
-                    Signature Benefits
+                    Wellness Benefits
                   </span>
                   <div className="grid grid-cols-1 gap-2 mt-2">
                     {selectedDripDetails.benefits.map((benefit: string, idx: number) => (
@@ -321,7 +282,7 @@ export default function SplitContent() {
                 <div className="flex justify-between items-center pt-4 border-t border-neutral-100 mt-6">
                   <div className="flex flex-col">
                     <span className="text-[9.5px] font-mono text-warm-muted/70 uppercase">
-                      Pricing Tier
+                      Investment
                     </span>
                     <span className="text-lg font-mono font-extrabold text-neutral-900">
                       {selectedDripDetails.price}
@@ -335,7 +296,7 @@ export default function SplitContent() {
                     }}
                     className="bg-[#CD3134] hover:bg-deep-red text-white py-2.5 px-5 rounded-full text-xs sm:text-sm font-bold shadow-sm shadow-primary-red/20 transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
                   >
-                    Select & Book Drip
+                    Book Consultation
                   </button>
                 </div>
               </div>

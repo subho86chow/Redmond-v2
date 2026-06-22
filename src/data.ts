@@ -3,26 +3,26 @@ import { ServiceItem, StatItem, IVDrip, BeautyTreatment, TeamMember, Testimonial
 export const servicesData: ServiceItem[] = [
   {
     id: "services-1",
-    title: "IV Drips",
-    description: "Intravenous therapies designed for maximum absorption of premium nutrients, hydration, and medical-grade recovery.",
+    title: "IV Drip Therapy",
+    description: "Targeted hydration and nutrient therapies designed to support energy, recovery, immunity, and overall wellness.",
     iconName: "Droplet"
   },
   {
     id: "services-2",
     title: "Vitamin Shots",
-    description: "Quick intramuscular injections providing immediate therapeutic support for energy, metabolism, and localized immunity.",
+    description: "Quick and effective wellness boosters to complement your lifestyle and health goals.",
     iconName: "Syringe"
   },
   {
     id: "services-3",
-    title: "Beauty & Glow",
-    description: "Scientific aesthetic care pairing anti-aging injectables with medical facials for timeless dermatological radiance.",
+    title: "Aesthetic Treatments",
+    description: "Advanced beauty and anti-aging solutions that help you look refreshed, confident, and naturally radiant.",
     iconName: "Sparkles"
   },
   {
     id: "services-4",
     title: "Wellness Plans",
-    description: "Custom longevity protocols formulated by board-certified physicians using advanced diagnostic panels.",
+    description: "Personalized care plans tailored to your goals, designed around your lifestyle and long-term wellbeing.",
     iconName: "HeartPulse"
   }
 ];
@@ -31,65 +31,65 @@ export const statsData: StatItem[] = [
   {
     id: "stat-1",
     value: "1000+",
-    label: "drips delivered"
+    label: "Wellness Sessions Delivered"
   },
   {
     id: "stat-2",
     value: "12+",
-    label: "Signature Drips"
+    label: "Signature Therapies"
   },
   {
     id: "stat-3",
     value: "30+",
-    label: "Medical grade Treatments"
+    label: "Specialized Treatments"
   },
   {
     id: "stat-4",
     value: "2000+",
-    label: "Happy Customers"
+    label: "Happy Clients"
   }
 ];
 
 export const popularDripsData: IVDrip[] = [
   {
     id: "iv-1",
-    name: "The Monk's Elixir (Myers' Cleanse)",
-    description: "Our signature blend of high-potency Vitamin C, B-Complex, Magnesium, and Zinc to banish chronic fatigue and restore cell baseline.",
+    name: "The Monk's Elixir",
+    tag: "Daily Energy & Recovery",
+    description: "A balanced blend of essential vitamins and minerals designed to support energy, hydration, and overall wellbeing.",
     price: "₹8,500",
-    tag: "Signature",
-    benefits: ["Cellular Detoxification", "Instant Energy Recovery", "Immunity Fortification"]
+    benefits: ["Sustained Energy", "Daily Hydration", "Wellness Support"]
   },
   {
     id: "iv-2",
-    name: "NAD+ Cellular Longevity",
-    description: "Advanced coenzyme formulation that penetrates the blood-brain barrier to repair DNA, maximize mental focus, and slow aging.",
+    name: "NAD+ Longevity Therapy",
+    tag: "Focus • Recovery • Vitality",
+    description: "A premium wellness therapy designed to support healthy aging, mental clarity, and cellular wellness.",
     price: "₹18,000",
-    tag: "Longevity",
-    benefits: ["DNA Sequence Repair", "Neuro-Regeneration", "Mitochondrial Activation"]
+    benefits: ["Mental Clarity", "Healthy Aging", "Cellular Wellness"]
   },
   {
     id: "iv-3",
-    name: "Glutathione Radiance Glow",
-    description: "The ultimate antioxidant master key. Flushes skin toxicity, neutralizes free radicals, and supports systemic bright complexion.",
+    name: "Glutathione Glow",
+    tag: "Radiance From Within",
+    description: "An antioxidant-rich therapy that supports healthy skin and overall wellness.",
     price: "₹9,500",
-    tag: "Aesthetics",
-    benefits: ["Melanin Stabilization", "Systemic Liver Detox", "Hydrative Brilliance"]
+    benefits: ["Skin Radiance", "Antioxidant Support", "Wellness Boost"]
   },
   {
     id: "iv-4",
-    name: "Executive Focus & Haze Buster",
-    description: "Tailored for high-performing professionals. Replaces dry brains with balanced electrolytes, Taurine, and specialized neurological aminos.",
+    name: "Executive Focus",
+    tag: "Clarity & Performance",
+    description: "Designed for busy professionals seeking enhanced focus, productivity, and sustained energy.",
     price: "₹7,200",
-    tag: "Cognitive",
-    benefits: ["Mental Fog Clearance", "Optimal Rehydration", "Endocrine Balance"]
+    benefits: ["Sharper Focus", "Sustained Energy", "Productivity Support"]
   },
   {
     id: "iv-5",
-    name: "Immune Shield Supercharge",
-    description: "High-dose Glutathione, double Zinc, and Vitamin C complex designed to stimulate lymphatic response and block viral adhesion.",
+    name: "Immune Support Therapy",
+    tag: "Everyday Wellness",
+    description: "A targeted nutrient blend designed to support your body's natural defenses and recovery.",
     price: "₹8,000",
-    tag: "Defense",
-    benefits: ["Rapid Lymphocyte Boost", "Inflammatory Response Dampening", "Adrenal Reset"]
+    benefits: ["Immune Support", "Recovery Boost", "Daily Resilience"]
   }
 ];
 
@@ -127,66 +127,58 @@ export const beautyTreatmentsData: BeautyTreatment[] = [
 export const teamData: TeamMember[] = [
   {
     id: "member-1",
-    name: "Mandavvi Maam",
-    role: "Founder & Director of Clinical Aesthetics",
+    name: "Mandavvi Mishra",
+    role: "Co-Founder & Director",
     image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400&h=400",
-    bio: "Visionary practitioner dedicated to merging mindfulness with avant-garde clinical aesthetic therapies."
+    bio: "Dedicated to creating a premium wellness experience that blends personalised care with aesthetic excellence."
   },
   {
     id: "member-2",
-    name: "Kanishk Jain",
-    role: "Co-Founder & Chief Operations Architect",
+    name: "Dr. Kanishk Jain",
+    role: "Sports Medicine & Recovery Specialist",
     image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=400&h=400",
-    bio: "Pioneering premium health-tech operational structures ensuring sterile standards exceed global compliance."
+    bio: "Focused on helping every client move better, recover faster, and feel their best through evidence-based care."
   },
   {
     id: "member-3",
-    name: "Dr. Ashim",
-    role: "Chief Medical Officer (MD, FAGE)",
+    name: "Dr. Ashim Matthan",
+    role: "Functional & Regenerative Medicine Specialist",
     image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400&h=400",
-    bio: "Board-certified internal physician specializing in metabolic therapy, cellular anti-aging, and diagnostic IV infusions."
+    bio: "Brings a thoughtful, whole-person approach to wellness, supporting longevity and vitality at every stage."
   },
   {
     id: "member-4",
-    name: "Deepak Das",
-    role: "Lead Aesthetic & Infusion Nurse Practitioner",
+    name: "Deepak Kumar Das",
+    role: "Aesthetic Medicine & Wellness Expert",
     image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400&h=400",
-    bio: "Senior registered clinician with 8,000+ completed vascular access procedures and elite soft tissue precision."
+    bio: "Known for a calm, attentive approach and an eye for natural, refined results in aesthetic care."
   }
 ];
 
 export const testimonialsData: Testimonial[] = [
   {
     id: "review-1",
-    patientName: "Aishwarya Sen",
-    text: "The NAD+ drip completely restored my circadian rhythm and vanished the brain fog I suffered from for eighteen months. The sterile clinic is incredibly beautiful too.",
+    patientName: "Aishwarya S.",
+    text: "The experience was professional, comfortable, and incredibly refreshing. I felt energized almost immediately.",
     rating: 5,
-    treatment: "NAD+ Cellular Longevity",
+    treatment: "Wellness Drip",
     date: "May 2026"
   },
   {
     id: "review-2",
-    patientName: "Vikram Malhotra",
-    text: "Being a frequent international traveler, their Myers' Cleanse IV is my permanent secret weapon. I head straight here from Mumbai airport to avoid jetlag entirely.",
+    patientName: "Vikram M.",
+    text: "The team is knowledgeable, attentive, and genuinely focused on delivering personalized care.",
     rating: 5,
-    treatment: "The Monk's Elixir (Myers')",
+    treatment: "Wellness Drip",
     date: "June 2026"
   },
   {
     id: "review-3",
-    patientName: "Dr. Priya Chawla",
-    text: "As a fellow medical professional, I'm extremely impressed by Dr. Ashim's patient pre-screening standards. The clinical sterile precision is absolutely flawless.",
+    patientName: "Dr. Priya C.",
+    text: "One of the most professional wellness experiences I've had. The attention to detail is exceptional.",
     rating: 5,
-    treatment: "Glutathione Radiance Drip",
+    treatment: "Wellness Drip",
     date: "April 2026"
-  },
-  {
-    id: "review-4",
-    patientName: "Rohit Roy",
-    text: "The dermal fillers and PRP therapy by Mandavvi Maam restored natural fullness to my facial symmetry with zero bruising. Highly recommend their professional medical aesthetic hand.",
-    rating: 5,
-    treatment: "Dermal Fillers & PRP Facials",
-    date: "June 2026"
   }
 ];
 

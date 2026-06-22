@@ -45,10 +45,12 @@ export default function Header({ onBookNowClick, activeSection }: HeaderProps) {
           id="brand-logo-link"
           href="#home"
           className="flex items-center space-x-2.5 group flex-shrink-0"
-        >   
-          <span className="text-display text-lg font-bold tracking-tight text-white leading-none">
-            RED MONK
-          </span>
+        >
+          <img
+            src="/logo.png"
+            alt="Red Monk Wellness"
+            className="h-9 w-auto"
+          />
         </a>
 
         {/* Desktop centered pill nav */}

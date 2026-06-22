@@ -35,10 +35,10 @@ export const TestimonialsColumn = (props: {
               {props.testimonials.map(({ text, image, name, role }, i) => (
                 <GlassCard
                   key={`${index}-${i}`}
-                  intensity="medium"
+                  intensity="high"
                   glowColor="neutral"
                   interactive={false}
-                  className="p-6 sm:p-8 max-w-xs w-full border border-white/20 bg-white/20 backdrop-blur-2xl "
+                  className="p-6 sm:p-8 max-w-xs w-full"
                 >
                   <div className="text-xs sm:text-sm text-white/80 leading-relaxed font-light italic">
                     "{text}"

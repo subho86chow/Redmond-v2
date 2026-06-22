@@ -3,31 +3,31 @@ export default function MeetTeam() {
   const images = [
     {
       src: "/image 1.png",
-      alt: "Mandavvi Maam",
+      alt: "Mandavvi Mishra",
       code: "# 01",
-      name: "Mandavvi Maam",
-      role: "Founder & Director of Clinical Aesthetics",
+      name: "Mandavvi Mishra",
+      role: "Co-Founder & Director",
     },
     {
       src: "/image 2.png",
-      alt: "Kanishk Jain",
+      alt: "Dr. Kanishk Jain",
       code: "# 02",
-      name: "Kanishk Jain",
-      role: "Co-Founder & Chief Operations Architect",
+      name: "Dr. Kanishk Jain",
+      role: "Sports Medicine & Recovery Specialist",
     },
     {
       src: "/image 3.png",
-      alt: "Dr. Ashim",
+      alt: "Dr. Ashim Matthan",
       code: "# 03",
-      name: "Dr. Ashim",
-      role: "Chief Medical Officer (MD, FAGE)",
+      name: "Dr. Ashim Matthan",
+      role: "Functional & Regenerative Medicine Specialist",
     },
     {
       src: "/image 4.png",
-      alt: "Deepak Das",
+      alt: "Deepak Kumar Das",
       code: "# 04",
-      name: "Deepak Das",
-      role: "Lead Aesthetic & Infusion Nurse Practitioner",
+      name: "Deepak Kumar Das",
+      role: "Aesthetic Medicine & Wellness Expert",
     },
   ];
 
@@ -38,11 +38,11 @@ export default function MeetTeam() {
         <span className="text-xs font-mono font-bold uppercase tracking-widest text-white/70">
           Our Team
         </span>
-        <h3 className="text-display text-xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]">
-          Meet the Specialists
+        <h3 className="text-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+          Meet Our Experts
         </h3>
-        <p className="text-xs text-white/80 leading-relaxed font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] max-w-lg mx-auto">
-          Board-certified clinicians and infusion specialists dedicated to your cellular restoration.
+        <p className="text-xs sm:text-base text-white/80 leading-relaxed font-bold max-w-lg mx-auto">
+          A dedicated team of wellness professionals committed to delivering personalized care and exceptional treatment experiences.
         </p>
       </div>
       <HoverExpand_001 images={images} className="" />

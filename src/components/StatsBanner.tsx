@@ -34,9 +34,9 @@ export default function StatsBanner() {
         >
           <h2
             id="stats-main-heading-inner"
-            className="text-center pb-10 text-xl sm:text-3xl lg:text-4xl font-normal text-white tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]"
+            className="text-center pb-10 text-xl sm:text-3xl lg:text-4xl font-normal text-white tracking-tight"
           >
-            Why Red Monk Wellness?
+            Trusted by Thousands
           </h2>
           <motion.div
             className="grid grid-cols-2 lg:grid-cols-4 gap-8 relative z-10"

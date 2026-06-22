@@ -1,4 +1,4 @@
-import { Activity, ShieldAlert, Heart, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
+import { Heart, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
 import GlassCard from "./GlassCard";
 
 export default function Footer() {
@@ -8,17 +8,17 @@ export default function Footer() {
       links: [
         { name: "Home", href: "#home" },
         { name: "Services", href: "#services" },
-        { name: "IV Menu", href: "#iv-menu" },
-        { name: "Beauty Treatments", href: "#beauty-treatments" }
+        { name: "Wellness Drips", href: "#iv-menu" },
+        { name: "Aesthetic Treatments", href: "#beauty-treatments" }
       ]
     },
     {
       title: "Company",
       links: [
-        { name: "About Clinic", href: "#about" },
-        { name: "Medical Team", href: "#team" },
-        { name: "Clinical Journal", href: "#journal" },
-        { name: "Contact Intake", href: "#reserve-your-slot" }
+        { name: "About", href: "#about" },
+        { name: "Our Team", href: "#team" },
+        { name: "Testimonials", href: "#journal" },
+        { name: "Contact", href: "#reserve-your-slot" }
       ]
     },
     {
@@ -26,7 +26,6 @@ export default function Footer() {
       links: [
         { name: "Privacy Policy", href: "#" },
         { name: "Terms of Use", href: "#" },
-        { name: "HIPAA Agreement", href: "#" },
         { name: "Safety Standards", href: "#" }
       ]
     }
@@ -41,26 +40,21 @@ export default function Footer() {
           {/* Logo & Manifesto block */}
           <div className="md:col-span-4 space-y-4">
             <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-primary-red flex items-center justify-center text-white font-bold">
-                <Activity className="w-5 h-5" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-display text-base font-bold text-white tracking-widest leading-none">
-                  RED MONK
-                </span>
-                <span className="text-[9px] font-mono tracking-widest text-[#CD3134] uppercase font-bold">
-                  Wellness Clinic
-                </span>
-              </div>
+              <img
+                src="/logo.png"
+                alt="Red Monk Wellness"
+                className="h-10 w-auto"
+              />
             </div>
             <p className="text-xs text-white/50 max-w-sm leading-relaxed">
-              Synthesizing targeted micronutrient biochemistry with clinical safety protocols. Administering timeless, science-backed wellness formulas directly to your cellular pathways.
+              Where science, wellness, and beauty come together.
             </p>
-
-            <div className="flex items-center space-x-2 pt-2 text-[10px] text-white/50">
-              <ShieldAlert className="w-4 h-4 text-primary-red mr-1 flex-shrink-0" />
-              <span>Certified Licenced ISO-9001 Facility</span>
-            </div>
+            <p className="text-xs text-white/50 max-w-sm leading-relaxed">
+              Personalized IV therapies and aesthetic treatments designed to help you feel your best—inside and out.
+            </p>
+            <p className="text-xs font-display tracking-widest text-white/70 uppercase pt-2">
+              SADA SUNDAR RAHO
+            </p>
           </div>
 
           {/* Directory Links columns */}
@@ -118,17 +112,17 @@ export default function Footer() {
 
                 <div className="bg-white/5 rounded-xl p-3.5 text-center border border-white/10">
                   <span className="text-[13px] font-bold text-white block leading-tight">
-                    34,200+ Subscriber base
+                    Join our Wellness Circle
                   </span>
                   <p className="text-[9px] text-white/80 leading-snug mt-1">
-                    Subscribe to receive cellular biohacking protocols directly from our chief medical office.
+                    Be the first to hear about new therapies, events, and members-only offers.
                   </p>
 
-                  <form onSubmit={(e) => { e.preventDefault(); alert("Successfully added to Newsletter queue."); }} className="mt-2.5 flex space-x-1.5">
+                  <form onSubmit={(e) => { e.preventDefault(); alert("Thank you for joining our Wellness Circle."); }} className="mt-2.5 flex space-x-1.5">
                     <input
                       type="email"
                       required
-                      placeholder="Email info..."
+                      placeholder="Email address"
                       className="bg-white/10 border border-white/20 text-[10px] px-2 py-1.5 rounded-lg focus:outline-none w-full text-white placeholder:text-white/40"
                     />
                     <button type="submit" className="bg-white hover:bg-white/90 text-black px-3.5 py-1.5 rounded-full text-[10px] font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer shadow-lg shadow-white/5 whitespace-nowrap">
@@ -147,16 +141,13 @@ export default function Footer() {
         <div className="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row sm:justify-between sm:items-center text-[10px] text-white/30 space-y-4 sm:space-y-0 text-left">
           <div className="space-y-1 max-w-2xl">
             <p>
-              © {new Date().getFullYear()} Red Monk Wellness Pvt Ltd. All generic cellular therapies require pre-diagnostic clearance.
-            </p>
-            <p className="leading-relaxed">
-              Disclaimer: Statements regarding dietary infusions, vitamin cocktails, and cosmetic therapeutics have not been evaluated by the Ministry of Health or local drug administrations. These services are not designed to diagnose, self-treat, cure, or prevent complex chronical illnesses.
+              © {new Date().getFullYear()} Red Monk Wellness. All rights reserved.
             </p>
           </div>
           <div className="flex items-center space-x-1 sm:self-end">
-            <span>Formulated with</span>
+            <span>Crafted with</span>
             <Heart className="w-3.5 h-3.5 text-primary-red fill-current animate-pulse" />
-            <span>for clinical vitality.</span>
+            <span>for your wellbeing.</span>
           </div>
         </div>
 

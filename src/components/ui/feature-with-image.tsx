@@ -1,5 +1,3 @@
-import { Badge } from "@/components/ui/badge";
-
 function Feature() {
   return (
     <div className="w-full py-0">
@@ -17,10 +15,10 @@ function Feature() {
           </div>
           <div className="flex gap-4 pl-0 lg:pl-10 flex-col flex-1">
             <div className="flex gap-2 flex-col">
-              <h2 className="text-xl md:text-5xl tracking-tighter lg:max-w-xl font-regular text-left">
+              <h2 className="text-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight text-left">
                 This is the start of something new
               </h2>
-              <p className="text-lg max-w-xl lg:max-w-sm leading-relaxed tracking-tight  text-left teext-white">
+              <p className="text-xs sm:text-base text-white/80 leading-relaxed font-bold max-w-xl text-left">
                 Managing a small business today is already tough. Avoid further
                 complications by ditching outdated, tedious trade methods. Our
                 goal is to streamline SMB trade, making it easier and faster than
