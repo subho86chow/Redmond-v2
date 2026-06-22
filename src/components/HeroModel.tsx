@@ -521,7 +521,7 @@ export default function HeroModel({ className }: HeroModelProps) {
       ) : (
         <Canvas
           camera={{ position: [0, 0.4, 8.0], fov: 38 }}
-          dpr={[1, 2]}
+          dpr={[1, 1.5]}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           onError={() => setHasError(true)}
         >
