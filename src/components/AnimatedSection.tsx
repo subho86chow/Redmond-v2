@@ -19,10 +19,9 @@ export default function AnimatedSection({
   aboveFold = false,
 }: AnimatedSectionProps) {
   const variants = {
-    hidden: { opacity: 0, y: 32 },
+    hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      y: 0,
       transition: {
         duration: 0.65,
         delay,

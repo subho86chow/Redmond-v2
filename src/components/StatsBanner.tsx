@@ -20,18 +20,9 @@ export default function StatsBanner() {
   return (
     <section
       id="about"
-      className="py-20 px-5 sm:px-10 lg:px-20 relative scroll-mt-14 overflow-hidden"
+      className="py-20 px-5 sm:px-10 lg:px-20 relative scroll-mt-1 overflow-hidden"
     >
-      {/* Section background video — autoplay, loop, muted */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover rounded-3xl"
-        src="/hero-video.webm"
-      />
-      <div className="w-full pt-20">
+      <div className="w-full !pt-20">
         
         {/* 4-column layout spanning the full width inside light-blush backdrop card */}
         <GlassCard
@@ -39,7 +30,7 @@ export default function StatsBanner() {
           intensity="medium"
           glowColor="blush"
           interactive={false}
-          className="p-8 sm:p-12 relative overflow-hidden"
+          className="pt-10 sm:p-12 relative overflow-hidden"
         >
           <h2
             id="stats-main-heading-inner"
@@ -65,14 +56,14 @@ export default function StatsBanner() {
                 {/* Number / Stat Value (Large, prominent, and colored in primary-red) */}
                 <CountUp
                   value={stat.value}
-                  className="font-mono text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-none mb-2"
+                  className="font-mono text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-none mb-2"
                   duration={2000}
                 />
 
                 {/* Descriptive sub-text (Smaller underneath) */}
                 <span
                   id={`stat-label-text-${idx}`}
-                  className="text-xs sm:text-sm font-semibold text-white tracking-wide capitalize mt-1 max-w-[200px]"
+                  className="text-[10px] sm:text-xs lg:text-sm font-semibold text-white tracking-wide capitalize mt-1 max-w-[200px]"
                 >
                   {stat.label}
                 </span>

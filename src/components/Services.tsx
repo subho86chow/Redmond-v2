@@ -1,17 +1,9 @@
-import { Carousel_006 } from "@/components/ui/skiper-ui/skiper54";
+import GlassCard from "./GlassCard";
 
 export default function Services() {
-  const images = [
-    { src: "/services.webp", alt: "IV Drips", title: "IV Drips" },
-    { src: "/services.webp", alt: "Vitamin Shots", title: "Vitamin Shots" },
-    { src: "/services.webp", alt: "Beauty & Glow", title: "Beauty & Glow" },
-    { src: "/services.webp", alt: "Wellness Plans", title: "Wellness Plans" },
-    { src: "/services.webp", alt: "IV Drips", title: "IV Drips" },
-    { src: "/services.webp", alt: "Vitamin Shots", title: "Vitamin Shots" },
-    { src: "/services.webp", alt: "Beauty & Glow", title: "Beauty & Glow" },
-    { src: "/services.webp", alt: "Wellness Plans", title: "Wellness Plans" },
-    { src: "/services.webp", alt: "IV Drips", title: "IV Drips" },
-    { src: "/services.webp", alt: "Vitamin Shots", title: "Vitamin Shots" },
+  const cards = [
+    { src: "/image 1.png", alt: "IV Drips", title: "IV Drips" },
+    { src: "/image 2.png", alt: "Vitamin Shots", title: "Vitamin Shots" },
   ];
 
   return (
@@ -33,9 +25,32 @@ export default function Services() {
           </p>
         </div>
 
-        {/* Centered Carousel */}
-        <div className="flex items-center justify-center w-full">
-          <Carousel_006 images={images} className="" loop={true} autoplay={true} />
+        {/* 2 cards: side-by-side on desktop/tablet, stacked on mobile */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          {cards.map((card) => (
+            <div key={card.alt} className="relative">
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-3xl">
+                <img
+                  src={card.src}
+                  alt={card.alt}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+
+              {/* Glass card overlay centered at the bottom of the image */}
+              <div className="absolute inset-x-0 bottom-6 flex justify-center px-6 pointer-events-none">
+                <GlassCard
+                  intensity="medium"
+                  glowColor="blush"
+                  className="px-6 py-3 w-fit pointer-events-auto"
+                >
+                  <h3 className="text-white text-base sm:text-lg font-bold tracking-tight whitespace-nowrap">
+                    {card.title}
+                  </h3>
+                </GlassCard>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import Projects from "./components/Projects";
 import Services from "./components/Services";
 import StatsBanner from "./components/StatsBanner";
 import SplitContent from "./components/SplitContent";
@@ -119,6 +120,8 @@ export default function App() {
         {/* Main Structural Flow */}
         <main className="flex-grow">
           <Hero onBookDripClick={handleBookNowScroll} />
+
+          <Projects />
 
           <AnimatedSection delay={0.05}>
             <Services />

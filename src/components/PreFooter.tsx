@@ -6,7 +6,8 @@ import {
   Compass,
   CheckCircle,
   PhoneCall,
-  Activity
+  Activity,
+  PhoneCallIcon
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import GlassCard from "./GlassCard";
@@ -310,24 +311,14 @@ export default function PreFooter() {
                 intensity="medium"
                 glowColor="neutral"
                 className="p-5 flex flex-col justify-between relative group"
-              >
-                {/* Visual grid blueprint accent in background to symbolize elegant Map layout */}
-                <div className="absolute top-0 right-0 w-32 h-32 opacity-15 pointer-events-none group-hover:scale-110 transition-transform">
-                  <Compass className="w-full h-full text-white" />
-                </div>
+              > 
 
                 <div className="relative z-10 flex flex-col justify-between h-full space-y-3">
                   <div className="flex items-start space-x-3">
-                    <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-black flex-shrink-0">
-                      <MapPin className="w-4 h-4" />
-                    </div>
                     <div>
                       <h4 className="text-xs font-bold text-white tracking-wide">
                         Red Monk Wellness Mumbai
                       </h4>
-                      <p className="text-[11px] text-white/80 mt-0.5 font-light leading-relaxed">
-                        Bandra Clinic: Hill View Chambers, Off Carter Road, Bandra West, Mumbai - 400050.
-                      </p>
                     </div>
                   </div>
 
@@ -345,18 +336,7 @@ export default function PreFooter() {
                   </div>
 
                   {/* Micro clinic details */}
-                  <div className="flex flex-wrap gap-2 text-[10px] text-white/70 pt-1 border-t border-white/10">
-                    <span className="flex items-center">
-                      <Clock className="w-3.5 h-3.5 mr-1 text-white" />
-                      09:00 AM – 09:00 PM
-                    </span>
-                    <span className="flex items-center">
-                      <PhoneCall className="w-3.5 h-3.5 mr-1 text-white" />
-                      +91 22 8493 0221
-                    </span>
-                  </div>
-
-                  {/* Route Trigger */}
+                  <div className="flex  flex-wrap gap-2 text-[10px] text-white/70 pt-1 border-t border-white/10">
                   <a
                     href="https://www.google.com/maps?ll=19.136196,72.830777&z=15&t=m&hl=en&gl=IN&mapclient=embed&cid=2163058537008203287"
                     target="_blank"
@@ -366,6 +346,19 @@ export default function PreFooter() {
                     <span>Get Route Directions</span>
                     <Compass className="w-3 h-3 ml-1" />
                   </a>
+                                    <a
+                    href="tel:+912284930221"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bg-white hover:bg-white/90 text-black px-4 py-2.5 rounded-full text-[11px] font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center space-x-1 mt-2 cursor-pointer shadow-lg shadow-white/5"
+                  >
+                    <span>Call Now</span>
+                    <PhoneCallIcon className="w-3 h-3 ml-1" />
+                  </a>
+                  </div>
+
+                  {/* Route Trigger */}
+
                 </div>
               </GlassCard>
 
@@ -376,23 +369,13 @@ export default function PreFooter() {
                 glowColor="neutral"
                 className="p-5 flex flex-col justify-between relative group"
               >
-                {/* Visual compass icon */}
-                <div className="absolute top-0 right-0 w-32 h-32 opacity-15 pointer-events-none group-hover:scale-110 transition-transform">
-                  <Activity className="w-full h-full text-white" />
-                </div>
 
                 <div className="relative z-10 flex flex-col justify-between h-full space-y-3">
                   <div className="flex items-start space-x-3">
-                    <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-black flex-shrink-0">
-                      <MapPin className="w-4 h-4" />
-                    </div>
                     <div>
                       <h4 className="text-xs font-bold text-white tracking-wide">
                         Red Monk Wellness Kolkata
                       </h4>
-                      <p className="text-[11px] text-white/80 mt-0.5 font-light leading-relaxed">
-                        Salt Lake Clinic: Infinity Benchmark, Sector V, Salt Lake City, Kolkata - 700091.
-                      </p>
                     </div>
                   </div>
 
@@ -410,20 +393,9 @@ export default function PreFooter() {
                   </div>
 
                   {/* Micro clinic details */}
-                  <div className="flex flex-wrap gap-2 text-[10px] text-white/70 pt-1 border-t border-white/10">
-                    <span className="flex items-center">
-                      <Clock className="w-3.5 h-3.5 mr-1 text-white" />
-                      10:00 AM – 08:30 PM
-                    </span>
-                    <span className="flex items-center">
-                      <PhoneCall className="w-3.5 h-3.5 mr-1 text-white" />
-                      +91 33 4902 8114
-                    </span>
-                  </div>
-
-                  {/* Route Trigger */}
+                  <div className="flex  flex-wrap gap-2 text-[10px] text-white/70 pt-1 border-t border-white/10">
                   <a
-                    href="https://www.google.com/maps/place/Redmonk+wellness/@22.540922,88.354627,15z/data=!4m6!3m5!1s0x3a0277db6219589d:0x58c38cf723dfed72!8m2!3d22.5409217!4d88.354627!16s%2Fg%2F11z2d0gs6f?hl=en&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D"
+                    href="https://www.google.com/maps?ll=19.136196,72.830777&z=15&t=m&hl=en&gl=IN&mapclient=embed&cid=2163058537008203287"
                     target="_blank"
                     rel="noreferrer"
                     className="bg-white hover:bg-white/90 text-black px-4 py-2.5 rounded-full text-[11px] font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center space-x-1 mt-2 cursor-pointer shadow-lg shadow-white/5"
@@ -431,6 +403,17 @@ export default function PreFooter() {
                     <span>Get Route Directions</span>
                     <Compass className="w-3 h-3 ml-1" />
                   </a>
+                                    <a
+                    href="tel:+913349028114"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bg-white hover:bg-white/90 text-black px-4 py-2.5 rounded-full text-[11px] font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center space-x-1 mt-2 cursor-pointer shadow-lg shadow-white/5"
+                  >
+                    <span>Call Now</span>
+                    <PhoneCallIcon className="w-3 h-3 ml-1" />
+                  </a>
+                  </div>
+                  
                 </div>
               </GlassCard>
 
